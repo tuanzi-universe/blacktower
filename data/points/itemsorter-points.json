@@ -28214,6 +28214,57 @@
   "blacklist": [
     {
       "name": "minecraft:wooden_hoe"
+    },
+    {
+      "name": "minecraft:shulker_box"
+    },
+    {
+      "name": "minecraft:white_shulker_box"
+    },
+    {
+      "name": "minecraft:orange_shulker_box"
+    },
+    {
+      "name": "minecraft:light_gray_shulker_box"
+    },
+    {
+      "name": "minecraft:black_shulker_box"
+    },
+    {
+      "name": "minecraft:red_shulker_box"
+    },
+    {
+      "name": "minecraft:yellow_shulker_box"
+    },
+    {
+      "name": "minecraft:gray_shulker_box"
+    },
+    {
+      "name": "minecraft:brown_shulker_box"
+    },
+    {
+      "name": "minecraft:lime_shulker_box"
+    },
+    {
+      "name": "minecraft:light_blue_shulker_box"
+    },
+    {
+      "name": "minecraft:pink_shulker_box"
+    },
+    {
+      "name": "minecraft:blue_shulker_box"
+    },
+    {
+      "name": "minecraft:green_shulker_box"
+    },
+    {
+      "name": "minecraft:magenta_shulker_box"
+    },
+    {
+      "name": "minecraft:cyan_shulker_box"
+    },
+    {
+      "name": "minecraft:purple_shulker_box"
     }
   ],
   "trash": {
@@ -28233,7 +28284,7 @@
   },
   "button": {
     "x": 5210,
-    "y": 116,
+    "y": 115,
     "z": -37747,
     "label": "领取按钮"
   },

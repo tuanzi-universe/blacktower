@@ -360,7 +360,7 @@ aside h3 .bl-count{text-transform:none;letter-spacing:0;font-weight:400;font-siz
       <div class="bl-list" id="blacklistList"></div>
       <div class="bl-editor" id="blacklistEditor" hidden>
         <textarea id="blacklistInput" spellcheck="false" rows="5" placeholder="每行一个物品 ID，或 JSON Match 数组"></textarea>
-        <div class="bl-help">每行一个物品 ID（可省略 minecraft:），也可粘贴 Match JSON 数组；空内容 = 清空。未提供 blacklist 时默认 minecraft:wooden_hoe。</div>
+        <div class="bl-help">每行一个物品 ID（可省略 minecraft:），也可粘贴 Match JSON 数组；空内容 = 清空。未提供 blacklist 时默认木锄与全部 17 种潜影盒。</div>
         <div class="bl-actions">
           <button class="data-action primary" id="applyBlacklist">应用</button>
           <button class="data-action" id="cancelBlacklist">取消</button>
@@ -396,7 +396,26 @@ const IMPORTED_VER = 'imported';
 const DATA_CACHE_KEY = 'warehouse-partition.imported-view.v1';
 const LEGACY_DATA_CACHE_KEY = 'warehouse-partition.imported-v2.v1';
 const DATA_CACHE_SCHEMA = 1;
-const DEFAULT_BLACKLIST = [{ name: 'minecraft:wooden_hoe' }];
+const DEFAULT_BLACKLIST = [
+  { name: 'minecraft:wooden_hoe' },
+  { name: 'minecraft:shulker_box' },
+  { name: 'minecraft:white_shulker_box' },
+  { name: 'minecraft:orange_shulker_box' },
+  { name: 'minecraft:light_gray_shulker_box' },
+  { name: 'minecraft:black_shulker_box' },
+  { name: 'minecraft:red_shulker_box' },
+  { name: 'minecraft:yellow_shulker_box' },
+  { name: 'minecraft:gray_shulker_box' },
+  { name: 'minecraft:brown_shulker_box' },
+  { name: 'minecraft:lime_shulker_box' },
+  { name: 'minecraft:light_blue_shulker_box' },
+  { name: 'minecraft:pink_shulker_box' },
+  { name: 'minecraft:blue_shulker_box' },
+  { name: 'minecraft:green_shulker_box' },
+  { name: 'minecraft:magenta_shulker_box' },
+  { name: 'minecraft:cyan_shulker_box' },
+  { name: 'minecraft:purple_shulker_box' },
+];
 const BLACKLIST_STORE_KEY = 'warehouse-partition.blacklist-overrides.v1';
 const BLACKLIST_STORE_SCHEMA = 1;
 const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
