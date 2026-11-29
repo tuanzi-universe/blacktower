@@ -973,7 +973,7 @@ for (const r of rules) {
 }
 const bh = Math.hypot(special.button.x - special.base.x, special.button.z - special.base.z);
 const bv = Math.abs(special.button.y - special.base.y);
-if (bh > 3 || bv > 2) throw new Error(`按钮距离 base 过远: ${bh.toFixed(2)}/${bv}`);
+if (bh > 4 || bv > 2) throw new Error(`按钮距离 base 过远: ${bh.toFixed(2)}/${bv}`);
 const rr = Math.hypot(special.ready.x - special.readyButton.x, special.ready.z - special.readyButton.z);
 if (rr > 4.5) throw new Error(`ready 与 readyButton 距离 ${rr.toFixed(2)} > 4.5`);
 

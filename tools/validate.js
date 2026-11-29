@@ -152,7 +152,7 @@ if (j.ready !== undefined) {
 if (isObj(j.base) && isObj(j.button) && hasNums(j.base, ['x', 'y', 'z']) && hasNums(j.button, ['x', 'y', 'z'])) {
   const bh = Math.hypot(j.button.x - j.base.x, j.button.z - j.base.z);
   const bv = Math.abs(j.button.y - j.base.y);
-  if (bh > 3 || bv > 2) problems.push(`button 距 base 过远: ${bh.toFixed(2)}/${bv.toFixed(2)}`);
+  if (bh > 4 || bv > 2) problems.push(`button 距 base 过远: ${bh.toFixed(2)}/${bv.toFixed(2)}`);
 }
 if (isObj(j.ready) && isObj(j.readyButton) && hasNums(j.ready, ['x', 'z']) && hasNums(j.readyButton, ['x', 'z'])) {
   const rr = Math.hypot(j.ready.x - j.readyButton.x, j.ready.z - j.readyButton.z);

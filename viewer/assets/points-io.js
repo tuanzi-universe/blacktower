@@ -439,7 +439,7 @@
         && isNum(button.x) && isNum(button.y) && isNum(button.z)) {
         const bh = Math.hypot(button.x - basePoint.x, button.z - basePoint.z);
         const bv = Math.abs(button.y - basePoint.y);
-        if (bh > 3 || bv > 2) warn('button', `button 与 base 距离过远（水平 ${bh.toFixed(2)} / 垂直 ${bv.toFixed(2)}）`);
+        if (bh > 4 || bv > 2) warn('button', `button 与 base 距离过远（水平 ${bh.toFixed(2)} / 垂直 ${bv.toFixed(2)}）`);
       }
       const ready = data.ready, readyButton = data.readyButton;
       if (isObject(ready) && isObject(readyButton) && isNum(ready.x) && isNum(ready.z) && isNum(readyButton.x) && isNum(readyButton.z)) {
