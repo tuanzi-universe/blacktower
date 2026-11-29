@@ -15,12 +15,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 ui-sans-serif
 header{padding:18px 24px 6px}
 h1{margin:0;font-size:20px;letter-spacing:.2px}
 .sub{margin-top:4px;color:var(--muted);font-size:12px}
+.topline{display:flex;align-items:center;gap:12px}
+.topline h1{flex:1;min-width:0}
+a.navlink{border:1px solid #d8d3c8;background:#fff;border-radius:8px;padding:5px 11px;font-size:12.5px;color:#374151;text-decoration:none;white-space:nowrap}
+a.navlink:hover{background:#faf8f3}
 .toolbar{display:flex;align-items:center;gap:14px;padding:10px 24px 14px;flex-wrap:wrap}
 label.chk{display:flex;align-items:center;gap:6px;color:#4b5563;font-size:13px;cursor:pointer}
 button.ghost,a.ghost{display:inline-flex;align-items:center;border:1px solid #d8d3c8;background:#fff;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;color:#374151;text-decoration:none}
 button.ghost:hover,a.ghost:hover{background:#faf8f3}
 button.ghost:disabled{opacity:.45;cursor:default;background:#fff}
 .vsw{display:inline-flex;align-items:center;border:1px solid #d8d3c8;background:#fff;border-radius:8px;padding:2px;gap:2px}
+.vsw[hidden]{display:none}
 .vsw button{border:0;background:transparent;border-radius:6px;padding:4px 10px;font:inherit;font-size:12.5px;line-height:1.5;color:#6b7280;cursor:pointer;white-space:nowrap}
 .vsw button:hover{background:#faf8f3}
 .vsw button.on{background:#1f2937;color:#fff}
@@ -105,6 +110,43 @@ aside h3{margin:18px 0 8px;font-size:11px;color:var(--muted);text-transform:uppe
 .tag.merged{background:#e8f2e6;color:#3f6b3a}
 .special{margin-top:8px;font-size:12px;color:#5f5a52;line-height:1.7}
 .special b{color:#374151}
+.alias-box{background:#faf8f3;border:1px solid #eee8dd;border-radius:10px;padding:8px 10px;margin:8px 0 4px}
+.alias-rows{display:flex;flex-direction:column;gap:4px}
+.alias-row{display:flex;align-items:center;gap:8px;padding:3px 0}
+.alias-main{flex:1;min-width:0}
+.alias-main b{display:block;font-size:12.5px;font-weight:600;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alias-main small{display:block;color:#9a9488;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alias-edit{border:1px solid #d8d3c8;background:#fff;border-radius:7px;padding:2px 9px;font:inherit;font-size:11.5px;color:#374151;cursor:pointer;white-space:nowrap}
+.alias-edit:hover{background:#f3efe7}
+.alias-sub{margin:8px 0 4px;color:#9a9488;font-size:10.5px;letter-spacing:.04em}
+.alias-chips{display:flex;flex-wrap:wrap;gap:6px}
+.alias-chip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid #e3ddd1;background:#fff;border-radius:9px;padding:4px 8px;font:inherit;text-align:left;cursor:pointer;max-width:100%}
+.alias-chip:hover{background:#f3efe7}
+.alias-chip.has{border-color:#c7d2fe;background:#eef2ff}
+.alias-chip b{font-size:11.5px;font-weight:600;color:#374151;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alias-chip small{font-size:10.5px;color:#9a9488;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alias-form{margin-top:10px;border-top:1px dashed #e3ddd1;padding-top:9px}
+.alias-form-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.alias-form-head b{font-size:12.5px;color:#374151}
+.alias-form-head small{color:#9a9488;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alias-form label{display:block;font-size:11px;color:#6b7280;margin-bottom:6px}
+.alias-form input,.alias-form textarea{display:block;width:100%;margin-top:3px;border:1px solid #d8d3c8;border-radius:7px;padding:5px 8px;font:inherit;font-size:12.5px;background:#fff;outline:none;resize:vertical}
+.alias-form input:focus,.alias-form textarea:focus{border-color:#9ca3af}
+.alias-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.alias-actions button{border:1px solid #d8d3c8;background:#fff;border-radius:7px;padding:4px 10px;font:inherit;font-size:11.5px;cursor:pointer;color:#374151}
+.alias-actions button:hover{background:#f3efe7}
+.alias-actions .alias-save{background:#1f2937;border-color:#1f2937;color:#fff}
+.alias-actions .alias-save:hover{background:#111827}
+.alias-actions .alias-delete{border-color:#fecaca;color:#b91c1c}
+.alias-actions .alias-delete:hover{background:#fef2f2}
+.alias-actions .alias-open{margin-left:auto;color:#4b5563;font-size:11px;text-decoration:none;white-space:nowrap}
+.alias-actions .alias-open:hover{text-decoration:underline}
+.alias-note{margin-top:7px;color:#9a9488;font-size:10.5px;line-height:1.5}
+.unit-actions{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.copy-find{border:1px solid #d8d3c8;background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:11.5px;color:#374151;cursor:pointer;white-space:nowrap}
+.copy-find:hover{background:#f3efe7}
+.scopy{margin-left:auto;flex:0 0 auto;border:1px solid #e3ddd1;background:#fff;border-radius:7px;padding:2px 8px;font:inherit;font-size:11px;color:#4b5563;cursor:pointer;white-space:nowrap}
+.scopy:hover{background:#f3efe7}
 .search-overlay{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;padding:10vh 24px 40px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:auto}
 .search-overlay.on{display:flex}
 body.search-open{overflow:hidden}
@@ -127,6 +169,13 @@ body.search-open{overflow:hidden}
 .srow mark{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
 .search-empty{padding:18px;text-align:center;color:#8b857a;font-size:12.5px}
 @media(max-width:980px){main{grid-template-columns:1fr;height:auto}aside{max-height:none}.stage{height:74vh}.hint{display:none}}
+
+/* 宽屏：整屏固定，地图与侧栏各自滚动，页面不出现滚动条 */
+@media(min-width:981px){
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+  header,.toolbar{flex:0 0 auto}
+  main{flex:1 1 auto;height:auto;min-height:0;padding-bottom:18px}
+}
 
 /* ---------- 移动端 ---------- */
 .sheet{display:contents}
@@ -196,6 +245,7 @@ body.search-open{overflow:hidden}
   .srow .si{grid-row:1/span 2;align-self:center;width:24px;height:24px;margin:0}
   .srow .sm{grid-column:2}
   .srow .ss{grid-column:2;max-width:none;font-size:11px}
+  .srow .scopy{grid-column:2;justify-self:start;margin-left:0}
 }
 @media(max-width:390px){
   h1{font-size:16px}
@@ -292,14 +342,15 @@ aside h3 .bl-count{text-transform:none;letter-spacing:0;font-weight:400;font-siz
 </head>
 <body>
 <header>
-  <h1>仓库分区 · 点位图</h1>
+  <div class="topline">
+    <h1>仓库分区 · 点位图</h1>
+    <a class="navlink" href="./index.html">← 导航</a>
+  </div>
   <div class="sub" id="sub">正在加载点位…</div>
 </header>
 <div class="toolbar">
-  <div class="vsw" id="verSwitch" role="group" aria-label="版本切换">
-    <button type="button" data-ver="v1" aria-pressed="false" title="冻结快照，只读对比">v1 · 冻结</button>
-    <button type="button" data-ver="v2" aria-pressed="false" title="上一版工作版本（冻结），只读对比">v2 · 冻结</button>
-    <button type="button" data-ver="v3" class="on" aria-pressed="true" title="当前工作版本，重新布局在 v3 进行">v3 · 当前</button>
+  <div class="vsw" id="verSwitch" role="group" aria-label="版本切换" hidden>
+    <button type="button" data-ver="v3" class="on" aria-pressed="true" title="当前工作版本">v3 · 当前</button>
     <button type="button" data-ver="imported" aria-pressed="false" hidden title="导入视图（浏览器暂存，可删除）">导入</button>
   </div>
   <label class="chk" title="显示代表物材质"><input type="checkbox" id="showTex" checked> 显示材质</label>
@@ -372,11 +423,12 @@ aside h3 .bl-count{text-transform:none;letter-spacing:0;font-weight:400;font-siz
     <div class="data-actions">
       <button class="data-action primary" id="exportXlsx">导出 Excel</button>
       <button class="data-action" id="exportJson">导出 JSON</button>
+      <button class="data-action" id="exportAliases">导出别名 JSON</button>
       <button class="data-action" id="importBtn">导入 Excel / JSON</button>
       <button class="data-action" id="restoreDisk">重新读取 v3</button>
       <button class="data-action danger data-wide" id="deleteImported" hidden>删除导入视图</button>
     </div>
-    <div class="data-note">导入生成独立的「导入」视图，不修改 v1/v2/v3；删除视图只清浏览器暂存。导入视图导出为 <b>itemsorter-points-imported.json</b>，写入 bot 时改名替换 <b>config/itemsorter-points.json</b>。Excel 含「黑名单」sheet，JSON 根节点含 <b>blacklist</b>。</div>
+    <div class="data-note">导入生成独立的「导入」视图，不修改磁盘 v3；删除视图只清浏览器暂存。导入视图导出为 <b>itemsorter-points-imported.json</b>，写入 bot 时改名替换 <b>config/itemsorter-points.json</b>。Excel 含「黑名单」sheet，JSON 根节点含 <b>blacklist</b>；「导出别名 JSON」输出 <b>warehouse-items.json</b>（与别名页共用同一份配置）。</div>
     <div class="data-message" id="dataMessage" aria-live="polite"></div>
     <div class="data-list" id="dataList" hidden></div>
     <div class="data-foot"><button class="data-copy" id="copyData" hidden>复制清单</button></div>
@@ -385,6 +437,8 @@ aside h3 .bl-count{text-transform:none;letter-spacing:0;font-weight:400;font-siz
 <input type="file" id="importFile" accept=".json,.xlsx,.xls,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
 <div id="tip" class="tip"></div>
 <div id="toast" class="toast" aria-live="polite"></div>
+<script src="assets/clipboard.js"></script>
+<script src="assets/warehouse-store.js"></script>
 <script src="assets/points-io.js"></script>
 <script src="assets/xlsx.full.min.js"></script>
 <script>
@@ -443,6 +497,7 @@ const dataList = document.getElementById('dataList');
 const dataCopy = document.getElementById('copyData');
 const exportXlsxBtn = document.getElementById('exportXlsx');
 const exportJsonBtn = document.getElementById('exportJson');
+const exportAliasesBtn = document.getElementById('exportAliases');
 const importBtn = document.getElementById('importBtn');
 const importFile = document.getElementById('importFile');
 const restoreDiskBtn = document.getElementById('restoreDisk');
@@ -459,8 +514,8 @@ const blacklistError = document.getElementById('blacklistError');
 const toastEl = document.getElementById('toast');
 const verSwitch = document.getElementById('verSwitch');
 const verButtons = [...verSwitch.querySelectorAll('button[data-ver]')];
-const VER_FILES = {v1:'../data/points/itemsorter-points-v1.json', v2:'../data/points/itemsorter-points-v2.json', v3:'../data/points/itemsorter-points-v3.json', imported:'导入视图（浏览器暂存）'};
-const VER_NAMES = {v1:'v1 冻结快照', v2:'v2 冻结快照', v3:'v3 工作版本', imported:'导入视图'};
+const VER_FILES = {v3:'../data/points/itemsorter-points-v3.json', imported:'导入视图（浏览器暂存）'};
+const VER_NAMES = {v3:'v3 工作版本', imported:'导入视图'};
 const phoneMQ = window.matchMedia('(max-width:860px),(max-height:520px) and (pointer:coarse)');
 const SHORT_MQ = window.matchMedia('(max-height:520px) and (pointer:coarse)');
 const CAN_HOVER = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -479,24 +534,23 @@ const SLOT_POINTS = slots.map(s => ({area:s.a, side:s.s, slot:s.i, x:s.px, y:s.p
 const IO = (window.PointsIO && window.PointsIO.create({
   slots: SLOT_POINTS, itemCn: ITEM_CN, areas: AREAS, defaultBlacklist: DEFAULT_BLACKLIST,
 })) || null;
+const WS = window.WarehouseStore || null;
+const ALIAS_STORE = WS ? WS.create({}) : null;
+const SYNC_BUS = WS ? WS.createBus(WS.CHANNEL_NAME) : null;
 
 let units = [];
 let unitBySlot = new Map();
 let ruleCount = 0;
 let specialPoints = {};
 let currentVer = 'v3';
-// 差异对比基线：v3 视图对比 v2，其余视图对比 v1
-function diffBaseVer() { return currentVer === 'v3' ? 'v2' : 'v1'; }
 function areaTheme(a) {
   const info = AREAS[a];
   if (!info) return '';
-  return currentVer === 'v1' && info.themeV1 ? info.themeV1 : info.theme;
+  return info.theme;
 }
 let loadedVer = null;
 let loadingVer = null;
 const versionData = new Map();
-let v1ByLabel = new Map();
-let versionDiff = null;
 let searchIndex = [];
 let searchHitsList = [];
 let searchActive = -1;
@@ -509,6 +563,13 @@ let toastTimer = null;
 let blacklistOverrides = {};
 const blacklistOriginals = new Map();
 const dirtyViews = new Set();
+// 名称 / 别名（与 viewer/aliases.html 共用 warehouse-store.js 的真源）
+let aliasItems = [];
+let aliasByKey = new Map();
+let aliasById = new Map();
+let aliasEditor = null;
+let aliasPendingRemote = null;
+let deepLinkDone = false;
 
 function add(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
@@ -602,58 +663,262 @@ function buildUnits(rules) {
 function unitSlotText(u) {
   return `${u.area}-${u.side} #${u.slot ?? '?'}`;
 }
-function diffUnits(base, next) {
-  const b = new Map(base.map(u => [u.label, u]));
-  const n = new Map(next.map(u => [u.label, u]));
-  const moved = [], added = [], removed = [];
-  for (const u of next) {
-    const o = b.get(u.label);
-    if (!o) added.push(u);
-    else if (o.area !== u.area || o.side !== u.side || o.slot !== u.slot) moved.push({u, b: o});
+
+// ---------- 名称 / 别名（与别名页共用 warehouse-store.js） ----------
+function rebuildAliasIndex() {
+  aliasByKey = new Map();
+  aliasById = new Map();
+  for (const entry of aliasItems) {
+    aliasByKey.set(WS.entryKey(entry), entry);
+    if (!aliasById.has(entry.id)) aliasById.set(entry.id, []);
+    aliasById.get(entry.id).push(entry);
   }
-  for (const o of base) if (!n.has(o.label)) removed.push(o);
-  moved.sort((x, y) => unitSlotText(x.u).localeCompare(unitSlotText(y.u)));
-  added.sort((x, y) => unitSlotText(x).localeCompare(unitSlotText(y)));
-  removed.sort((x, y) => unitSlotText(x).localeCompare(unitSlotText(y)));
-  return {moved, added, removed};
 }
-function recomputeDiff() {
-  versionDiff = null;
-  v1ByLabel = new Map();
-  const baseVer = diffBaseVer();
-  if (!versionData.has(baseVer)) return;
-  const base = computeUnits(versionData.get(baseVer).items).units;
-  v1ByLabel = new Map(base.map(u => [u.label, u]));
-  if (currentVer === baseVer) return;
-  const current = versionData.get(currentVer);
-  if (!current || !Array.isArray(current.items)) return;
-  const next = computeUnits(current.items).units;
-  versionDiff = diffUnits(base, next);
+function aliasEntriesOf(id) {
+  return aliasById.get(id) || [];
 }
-function diffCount() {
-  if (!versionDiff) return 0;
-  return versionDiff.moved.length + versionDiff.added.length + versionDiff.removed.length;
+function aliasBaseEntry(id) {
+  return aliasByKey.get(id + '::') || null;
 }
-function diffSummaryText() {
-  const baseVer = diffBaseVer();
-  const baseTag = baseVer.toUpperCase();
-  if (currentVer === baseVer) return '基准版本';
-  if (!versionData.has(baseVer)) return `${baseTag} 未加载`;
-  if (!versionDiff) return `对比 ${baseTag} —`;
-  const n = diffCount();
-  if (!n) return `与 ${baseTag} 相同`;
-  return `相对 ${baseTag}：移动 ${versionDiff.moved.length} · 新增 ${versionDiff.added.length} · 移除 ${versionDiff.removed.length}`;
+function itemLabel(id) {
+  const base = aliasBaseEntry(id);
+  return (base && base.name) || ITEM_CN[id] || id;
+}
+function aliasTextFor(id) {
+  const out = [];
+  for (const entry of aliasEntriesOf(id)) out.push(entry.name, ...entry.aliases);
+  return out;
+}
+/** /wh find 的推荐关键词：单元名去掉「附魔·/药水·」前缀，退化到首个物品名。 */
+function findKeywordOf(u) {
+  if (!u) return '';
+  const label = String(u.label || '').replace(/^(附魔|药水)\s*[·・]\s*/, '').trim();
+  if (label && label !== '未命名') return label;
+  const first = u.firstItem || (u.items && u.items[0]) || '';
+  return first ? itemLabel(first) : '';
+}
+function copyFindCommand(keyword) {
+  const word = String(keyword || '').trim();
+  if (!word) return;
+  const text = '/wh find ' + word;
+  if (!window.ClipboardUtil) { showToast('复制组件未加载'); return; }
+  window.ClipboardUtil.copyText(text).then(ok => {
+    showToast(ok ? `已复制：${text}` : '复制失败，请手动选择');
+  });
+}
+/** 点位信息文本：货位 + 坐标（+ 合并物品），便于发给其他人定位。 */
+function unitPointInfo(u) {
+  if (!u) return '';
+  const p = u.p || {};
+  const lines = [
+    `${u.label || '未命名'} · ${u.area}区${u.side}侧第 ${u.slot ?? '?'} 格`,
+    `坐标：x: ${Number(p.x).toFixed(2)}, y: ${p.y}, z: ${Number(p.z).toFixed(2)}`,
+  ];
+  if (u.items.length > 1) lines.push(`物品：${u.items.map(id => itemLabel(id)).join('、')}`);
+  return lines.join('\n');
+}
+function copyPointInfo(u) {
+  if (!u) return;
+  if (!window.ClipboardUtil) { showToast('复制组件未加载'); return; }
+  const text = unitPointInfo(u);
+  window.ClipboardUtil.copyText(text).then(ok => {
+    showToast(ok ? `已复制点位信息：${u.area}-${u.side}${u.slot ?? ''}` : '复制失败，请手动选择');
+  });
+}
+function applyAliasItems(items) {
+  aliasItems = Array.isArray(items) ? items : [];
+  if (WS) rebuildAliasIndex();
+  if (units.length) buildSearchIndex();
+}
+function loadAliases() {
+  if (!ALIAS_STORE) return;
+  const doc = ALIAS_STORE.load();
+  applyAliasItems(doc ? doc.items : []);
+  ALIAS_STORE.subscribe(onAliasesRemote);
+}
+function syncAliasView() {
+  if (!units.length) return;
+  if (selectedUnit) renderSide();
+}
+function onAliasesRemote(payload) {
+  if (!payload || !Array.isArray(payload.items)) return;
+  if (aliasEditor && !document.hidden) { aliasPendingRemote = payload; return; }
+  aliasPendingRemote = null;
+  applyAliasItems(payload.items);
+  syncAliasView();
+  showToast('名称/别名已从其他标签页同步');
+}
+function flushAliasPendingRemote() {
+  if (!aliasPendingRemote || aliasEditor) return;
+  const payload = aliasPendingRemote;
+  aliasPendingRemote = null;
+  applyAliasItems(payload.items);
+  syncAliasView();
+  showToast('名称/别名已从其他标签页同步');
+}
+function variantOfMatch(match) {
+  if (!match) return null;
+  if (match.enchantments) return { enchantments: Object.keys(match.enchantments) };
+  if (match.effects) return { effects: match.effects.slice() };
+  if (match.potionId !== undefined) return { potionId: match.potionId };
+  if (match.customName) return { customName: match.customName };
+  if (match.lore) return { lore: match.lore };
+  return null;
+}
+function aliasTargetsOf(u) {
+  if (!WS) return { bases: [], variants: [] };
+  const bases = [];
+  const seen = new Set();
+  for (const id of u.items) {
+    const key = WS.entryKey({ id });
+    if (seen.has(key)) continue;
+    seen.add(key);
+    bases.push({ kind: 'base', id, variant: undefined, key, label: itemLabel(id) });
+  }
+  const variants = [];
+  for (const r of u.rules) {
+    const raw = variantOfMatch(r.match);
+    if (!raw) continue;
+    const id = itemOfMatch(r.match);
+    const variant = WS.normalizeVariant(raw);
+    if (!id || !variant) continue;
+    const key = WS.entryKey({ id, variant });
+    if (seen.has(key)) continue;
+    seen.add(key);
+    variants.push({ kind: 'variant', id, variant, key, label: variantLabel(r.match, u), sub: variantSub(r.match, u) });
+  }
+  return { bases, variants };
+}
+function aliasEditorHTML() {
+  const t = aliasEditor;
+  const entry = aliasByKey.get(t.key) || null;
+  const title = t.kind === 'base' ? (entry ? entry.name : itemLabel(t.id)) : t.label;
+  const openHref = `aliases.html?key=${encodeURIComponent(t.key)}`;
+  return `<div class="alias-form">
+    <div class="alias-form-head"><b>${escapeHtml(title)}</b><small>${escapeHtml(t.id)}</small></div>
+    <label>中文名<input id="aliasNameInput" value="${escapeHtml(t.name)}" placeholder="显示与搜索用名称"></label>
+    <label>别名（每行一个，也支持逗号）<textarea id="aliasAliasInput" rows="3" placeholder="如：煤、黑煤">${escapeHtml(t.aliasesText)}</textarea></label>
+    <div class="alias-actions">
+      <button type="button" class="alias-save" id="aliasSave">保存</button>
+      <button type="button" class="alias-cancel" id="aliasCancel">取消</button>
+      ${entry ? '<button type="button" class="alias-delete" id="aliasDelete">删除条目</button>' : ''}
+      <a class="alias-open" href="${openHref}" target="_blank" rel="noopener">在别名页打开 ↗</a>
+    </div>
+  </div>`;
+}
+function aliasSectionHTML(u) {
+  if (!WS) return '';
+  const { bases, variants } = aliasTargetsOf(u);
+  const rows = bases.map((t, i) => {
+    const entry = aliasByKey.get(t.key) || null;
+    const name = entry ? entry.name : itemLabel(t.id);
+    return `<div class="alias-row">
+      <span class="alias-main"><b>${escapeHtml(name)}</b><small>${escapeHtml(t.id)}${entry && entry.aliases.length ? ' · ' + entry.aliases.length + ' 别名' : ' · 暂无别名'}</small></span>
+      <button type="button" class="alias-edit" data-at="${i}">${entry ? '编辑' : '添加'}</button>
+    </div>`;
+  }).join('');
+  const chips = variants.length ? `<div class="alias-sub">变体条目</div><div class="alias-chips">${variants.map((t, i) => {
+    const entry = aliasByKey.get(t.key) || null;
+    return `<button type="button" class="alias-chip${entry ? ' has' : ''}" data-at="${bases.length + i}" title="${escapeHtml(t.sub || '')}">
+      <b>${escapeHtml(t.label)}</b><small>${entry ? escapeHtml(entry.name) + ' · ' + entry.aliases.length + ' 别名' : '未设置'}</small>
+    </button>`;
+  }).join('')}</div>` : '';
+  return `<h3>名称 / 别名</h3>
+    <div class="alias-box">
+      <div class="alias-rows">${rows}</div>
+      ${chips}
+      ${aliasEditor ? aliasEditorHTML() : ''}
+      <div class="alias-note">保存后自动同步到别名页；${variants.length ? '变体可点上方条目编辑，' : ''}更多匹配规则在别名页维护。</div>
+    </div>`;
+}
+function openAliasEditor(target) {
+  const entry = aliasByKey.get(target.key) || null;
+  const fallback = target.kind === 'base' ? (ITEM_CN[target.id] || target.id) : (target.label || ITEM_CN[target.id] || target.id);
+  aliasEditor = {
+    kind: target.kind,
+    id: target.id,
+    variant: target.variant,
+    key: target.key,
+    label: target.label || '',
+    name: entry ? entry.name : fallback,
+    aliasesText: entry ? entry.aliases.join('\n') : '',
+  };
+  renderSide();
+  if (phoneMQ.matches) openSheet();
+  const input = side.querySelector('#aliasNameInput');
+  if (input) input.focus();
+}
+function closeAliasEditor() {
+  aliasEditor = null;
+  renderSide();
+  flushAliasPendingRemote();
+}
+function saveAliasEditor() {
+  if (!aliasEditor) return;
+  const nameInput = side.querySelector('#aliasNameInput');
+  const aliasInput = side.querySelector('#aliasAliasInput');
+  if (!nameInput || !aliasInput) return;
+  const name = nameInput.value.trim();
+  if (!name) { showToast('中文名不能为空'); nameInput.focus(); return; }
+  const entry = { id: aliasEditor.id, name, aliases: WS.parseAliasText(aliasInput.value) };
+  if (aliasEditor.variant) entry.variant = aliasEditor.variant;
+  const key = WS.entryKey(entry);
+  let next;
+  try {
+    next = WS.sanitizeEntries([...aliasItems.filter(e => WS.entryKey(e) !== aliasEditor.key), entry]);
+  } catch (e) { showToast(e.message); return; }
+  aliasEditor = null;
+  if (!ALIAS_STORE) { applyAliasItems(next); renderSide(); return; }
+  const result = ALIAS_STORE.save(next, { dirtyKeys: [key] });
+  aliasPendingRemote = null;
+  applyAliasItems(result.items);
+  renderSide();
+  showToast(result.persisted ? '已保存，已同步到别名页' : '已保存到当前页面（浏览器存储不可用）');
+}
+function deleteAliasEntry() {
+  if (!aliasEditor) return;
+  const key = aliasEditor.key;
+  const entry = aliasByKey.get(key);
+  if (entry && !window.confirm(`删除「${entry.name}」这条名称/别名配置？`)) return;
+  const next = aliasItems.filter(e => WS.entryKey(e) !== key);
+  aliasEditor = null;
+  if (!ALIAS_STORE) { applyAliasItems(next); renderSide(); return; }
+  const result = ALIAS_STORE.save(next, { dirtyKeys: [], deletedKeys: [key] });
+  aliasPendingRemote = null;
+  applyAliasItems(result.items);
+  renderSide();
+  showToast('已删除条目');
+}
+function exportAliasesJson() {
+  const payload = { items: aliasItems.map(entry => ({
+    id: entry.id,
+    name: entry.name,
+    aliases: entry.aliases,
+    ...(entry.variant ? { variant: entry.variant } : {}),
+  })) };
+  const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'warehouse-items.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  showToast(`已导出 ${aliasItems.length} 条名称/别名配置`);
 }
 
 function buildSearchIndex() {
   searchIndex = units.map(u => {
-    const names = u.items.map(i => ITEM_CN[i] || i);
+    const names = u.items.map(i => itemLabel(i));
+    const aliasBits = [];
+    for (const id of u.items) aliasBits.push(...aliasTextFor(id));
     const ench = [];
     for (const r of u.rules) {
       if (r.match.enchantments) ench.push(...Object.keys(r.match.enchantments));
     }
-    const text = [u.label, areaTheme(u.area), ...names, ...u.items, ...ench].join(' ').toLowerCase();
-    return {u, names, text, ench};
+    const text = [u.label, areaTheme(u.area), ...names, ...u.items, ...ench, ...aliasBits].join(' ').toLowerCase();
+    return {u, names: [...new Set([...names, ...aliasBits])], text, ench};
   });
 }
 
@@ -687,6 +952,10 @@ function scoreUnit(entry, q) {
     let best = scoreText(u.label.toLowerCase(), t) * 1.35;
     for (const id of u.items) {
       best = Math.max(best, scoreText((ITEM_CN[id] || '').toLowerCase(), t), scoreText(id.toLowerCase(), t) * 0.95);
+      for (const alias of aliasEntriesOf(id)) {
+        best = Math.max(best, scoreText(alias.name.toLowerCase(), t) * 1.02);
+        for (const a of alias.aliases) best = Math.max(best, scoreText(a.toLowerCase(), t));
+      }
     }
     for (const k of entry.ench) best = Math.max(best, scoreText(k.toLowerCase(), t) * 0.9);
     best = Math.max(best, scoreText(areaTheme(u.area).toLowerCase(), t) * 0.6);
@@ -698,8 +967,10 @@ function scoreUnit(entry, q) {
 function matchedNames(entry, tokens) {
   const hits = [];
   for (const id of entry.u.items) {
-    const cn = ITEM_CN[id] || id;
-    if (tokens.some(t => cn.toLowerCase().includes(t) || id.toLowerCase().includes(t))) hits.push(cn);
+    const candidates = [itemLabel(id), ...aliasTextFor(id)];
+    for (const name of candidates) {
+      if (tokens.some(t => name.toLowerCase().includes(t) || id.toLowerCase().includes(t))) hits.push(name);
+    }
   }
   return [...new Set(hits)].slice(0, 6);
 }
@@ -730,6 +1001,7 @@ function renderSearch(value) {
     const u = s.u;
     const icon = texFor(u);
     const hits = matchedNames(s, tokens);
+    const copyWord = hits.length ? hits[0] : findKeywordOf(u);
     const snip = (hits.length ? hits : u.items.slice(0, 4).map(id => ITEM_CN[id] || id))
       .map(n => highlightText(n, tokens)).join(' / ');
     const tag = u.type === 'enchant' ? '附魔' : u.type === 'potion' ? '药水' : '物品';
@@ -737,6 +1009,7 @@ function renderSearch(value) {
       ${icon ? `<img class="si" src="${icon}" alt="">` : ''}
       <span class="sm"><b>${highlightText(u.label, tokens)}</b><small>${u.area} · ${u.side} #${u.slot || '-'} · ${tag}${isMerged(u) ? ' · 合并 ' + u.items.length + ' 项' : ''} · ${u.count} 条规则</small></span>
       <span class="ss">${snip}</span>
+      <button type="button" class="scopy" data-copy-find="${escapeHtml(copyWord)}" title="复制 /wh find ${escapeHtml(copyWord)}">复制</button>
     </div>`;
   }).join('');
 }
@@ -817,9 +1090,7 @@ function dataSourceText() {
     const m = importedView?.meta || {};
     return `导入视图 · ${m.fileName || '文件'}（${formatStamp(m.importedAt)}）`;
   }
-  const base = currentVer === 'v3' ? 'v3 · 磁盘 itemsorter-points-v3.json'
-    : currentVer === 'v2' ? 'v2 · 磁盘 itemsorter-points-v2.json'
-    : 'v1 · 磁盘 itemsorter-points-v1.json';
+  const base = 'v3 · 磁盘 itemsorter-points-v3.json';
   return dirtyViews.has(currentVer) ? `${base} · 黑名单已修改（未导出）` : base;
 }
 function updateDataUI() {
@@ -948,7 +1219,7 @@ function loadBlacklistOverrides() {
     const cache = JSON.parse(raw);
     if (!cache || cache.schema !== BLACKLIST_STORE_SCHEMA || !cache.overrides) return;
     if (!IO) return;
-    for (const ver of ['v1', 'v2', 'v3']) {
+    for (const ver of ['v3']) {
       const o = cache.overrides[ver];
       if (!o || !Array.isArray(o.value)) continue;
       if (IO.validateBlacklist(o.value).errors.length) continue;
@@ -972,6 +1243,7 @@ function saveBlacklistOverrides() {
       overrides[ver] = { value: cloneBlacklist(o.value), original: cloneBlacklist(o.original) };
     }
     localStorage.setItem(BLACKLIST_STORE_KEY, JSON.stringify({ schema: BLACKLIST_STORE_SCHEMA, overrides }));
+    if (SYNC_BUS) SYNC_BUS.post('blacklist');
   } catch (_) {}
 }
 function applyVersionBlacklist(ver, data) {
@@ -1077,7 +1349,7 @@ function exportExcel() {
   try {
     const wb = IO.buildWorkbook(data, currentMeta(), window.XLSX);
     const buf = window.XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-    const tag = currentVer === 'v1' ? 'v1' : currentVer === 'v2' ? 'v2' : currentVer === IMPORTED_VER ? '导入' : 'v3';
+    const tag = currentVer === IMPORTED_VER ? '导入' : 'v3';
     const name = `仓库分区点位-${tag}.xlsx`;
     downloadBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name);
     renderDataMessages({ message: `已导出 ${name}` });
@@ -1100,10 +1372,7 @@ function exportJson() {
   renderDataMessages({ message: '正在生成 JSON…' });
   try {
     const text = IO.buildJson(data);
-    const name = currentVer === 'v1' ? 'itemsorter-points-v1.json'
-      : currentVer === 'v2' ? 'itemsorter-points-v2.json'
-      : currentVer === IMPORTED_VER ? 'itemsorter-points-imported.json'
-      : 'itemsorter-points-v3.json';
+    const name = currentVer === IMPORTED_VER ? 'itemsorter-points-imported.json' : 'itemsorter-points-v3.json';
     downloadBlob(new Blob([text], { type: 'application/json;charset=utf-8' }), name);
     renderDataMessages({ message: `已导出 ${name}` });
     showToast(`已导出 ${name}`);
@@ -1177,7 +1446,6 @@ async function applyImportedData(data, meta) {
   importedView = { data, meta, originalBlacklist: cloneBlacklist(blacklistOf(data)) };
   persistImported();
   versionData.set(IMPORTED_VER, data);
-  await ensureV1();
   currentVer = IMPORTED_VER;
   loadedVer = IMPORTED_VER;
   applyPointsData(data, { keepView: true });
@@ -1196,6 +1464,7 @@ function persistImported() {
     if (payload.length > 2.4 * 1024 * 1024) throw new Error('数据超过 localStorage 容量');
     localStorage.setItem(DATA_CACHE_KEY, payload);
     try { localStorage.removeItem(LEGACY_DATA_CACHE_KEY); } catch (_) {}
+    if (SYNC_BUS) SYNC_BUS.post('imported');
   } catch (e) {
     showToast('浏览器暂存失败，仅本次会话有效');
   }
@@ -1249,7 +1518,7 @@ async function deleteImportedView() {
   if (dataBusy || !importedView) return;
   const m = importedView.meta || {};
   const label = m.fileName ? `「${m.fileName}」` : '';
-  if (!window.confirm(`删除导入视图${label}？只删除浏览器暂存，不影响 v1/v2/v3 文件。`)) return;
+  if (!window.confirm(`删除导入视图${label}？只删除浏览器暂存，不影响磁盘 v3 文件。`)) return;
   setDataBusy(true);
   try {
     if (currentVer === IMPORTED_VER) {
@@ -1265,6 +1534,7 @@ async function deleteImportedView() {
       localStorage.removeItem(DATA_CACHE_KEY);
       localStorage.removeItem(LEGACY_DATA_CACHE_KEY);
     } catch (_) {}
+    if (SYNC_BUS) SYNC_BUS.post('imported');
     updateVerButtons();
     updateDataUI();
     updateSub();
@@ -1693,17 +1963,23 @@ function hideTip() { tip.style.opacity = 0; }
 
 function selectArea(a) {
   selectedArea = a; selectedUnit = null; selectedSlot = null;
+  aliasEditor = null;
   focusArea(a);
   paint(); renderSide();
+  flushAliasPendingRemote();
 }
 function selectUnit(u) {
   selectedUnit = u; selectedArea = u.area || null; selectedSlot = u.slotRef;
+  aliasEditor = null;
   paint(); renderSide();
   revealSlot(u.slotRef);
+  flushAliasPendingRemote();
 }
 function resetSel() {
   selectedArea = null; selectedUnit = null; selectedSlot = null;
+  aliasEditor = null;
   paint(); renderSide();
+  flushAliasPendingRemote();
 }
 document.getElementById('reset').addEventListener('click', () => { resetSel(); resetZoom(); });
 svg.addEventListener('click', () => { if (!tapSuppressed()) resetSel(); });
@@ -1721,6 +1997,12 @@ searchInput.addEventListener('keydown', e => {
   else if (e.key === 'Enter') { e.preventDefault(); chooseSearch(searchActive >= 0 ? searchActive : 0); }
 });
 searchResults.addEventListener('click', e => {
+  const copy = e.target.closest('[data-copy-find]');
+  if (copy) {
+    e.stopPropagation();
+    copyFindCommand(copy.getAttribute('data-copy-find'));
+    return;
+  }
   const row = e.target.closest('.srow');
   if (row) chooseSearch(Number(row.dataset.idx));
 });
@@ -1729,6 +2011,7 @@ dataClose.addEventListener('click', closeData);
 dataOverlay.addEventListener('click', e => { if (e.target === dataOverlay) closeData(); });
 exportXlsxBtn.addEventListener('click', exportExcel);
 exportJsonBtn.addEventListener('click', exportJson);
+exportAliasesBtn.addEventListener('click', exportAliasesJson);
 importBtn.addEventListener('click', triggerImport);
 importFile.addEventListener('change', e => {
   const f = e.target.files[0];
@@ -1752,51 +2035,24 @@ window.addEventListener('keydown', e => {
 
 // ---------- 侧栏 ----------
 function renderSide() {
+  const keepScroll = aliasEditor ? side.scrollTop : 0;
   side.scrollTop = 0;
   if (selectedUnit) renderUnit();
   else if (selectedArea) renderArea(selectedArea);
   else renderOverview();
+  side.scrollTop = keepScroll;
   syncSheet();
 }
-function versionCardHTML() {
-  const head = '<h3>版本</h3>';
+function sourceCardHTML() {
   const viewName = VER_NAMES[currentVer] || currentVer;
-  const baseVer = diffBaseVer();
-  const baseTag = baseVer.toUpperCase();
-  if (currentVer === 'v1') {
-    return `${head}<div class="special">
-      <div><b>当前视图</b> ${VER_NAMES.v1}（基准，只读对比）</div>
-      <div><b>其他视图</b> v2 / v3 工作版本${importedView ? '、导入视图' : ''}，顶部切换</div>
-    </div>`;
-  }
-  if (!versionData.has(baseVer)) {
-    return `${head}<div class="special">
-      <div><b>当前视图</b> ${viewName}</div>
-      <div><b>对比 ${baseTag}</b> 未加载 ${VER_FILES[baseVer]}</div>
-    </div>`;
-  }
-  const d = versionDiff || {moved: [], added: [], removed: []};
-  const n = d.moved.length + d.added.length + d.removed.length;
-  const rows = [
-    ...d.moved.map(m => `<div class="vrow"><span class="v1">${m.u.label}</span><span class="v2">${unitSlotText(m.b)} → ${unitSlotText(m.u)}</span></div>`),
-    ...d.added.map(u => `<div class="vrow"><span class="v1">${u.label}</span><span class="v2">新增 · ${unitSlotText(u)}</span></div>`),
-    ...d.removed.map(u => `<div class="vrow"><span class="v1">${u.label}</span><span class="v2">移除 · ${baseTag} ${unitSlotText(u)}</span></div>`),
-  ];
-  return `${head}
-    <div class="special">
-      <div><b>当前视图</b> ${viewName}</div>
-      <div><b>对比 ${baseTag}</b> ${n ? `移动 ${d.moved.length} · 新增 ${d.added.length} · 移除 ${d.removed.length}` : '无差异'}</div>
-    </div>
-    ${rows.length ? `<details class="vdiff"><summary>差异清单（${rows.length}）</summary><div class="vlist">${rows.join('')}</div></details>` : ''}`;
-}
-function v1MoveHTML(u) {
-  const baseVer = diffBaseVer();
-  if (currentVer === baseVer || !versionData.has(baseVer)) return '';
-  const b = v1ByLabel.get(u.label);
-  const tag = baseVer.toUpperCase();
-  if (!b) return `<div><b>${tag} 位置</b> 无（新增单元）</div>`;
-  if (b.area === u.area && b.side === u.side && b.slot === u.slot) return '';
-  return `<div><b>${tag} 位置</b> ${unitSlotText(b)}</div>`;
+  const m = importedView?.meta || {};
+  return `<h3>数据源</h3><div class="special">
+    <div><b>当前视图</b> ${viewName}</div>
+    ${currentVer === IMPORTED_VER
+      ? `<div><b>导入文件</b> ${escapeHtml(m.fileName || '未知')} · ${formatStamp(m.importedAt)}</div><div class="bl-note">导入视图只存浏览器暂存，可随时删除；磁盘 v3 不受影响。</div>`
+      : '<div><b>文件</b> ../data/points/itemsorter-points-v3.json</div>'}
+    ${importedView && currentVer !== IMPORTED_VER ? '<div class="bl-note">已存在导入视图，可在顶部切换。</div>' : ''}
+  </div>`;
 }
 function renderOverview() {
   const occupied = units.filter(u => u.slot).length;
@@ -1811,7 +2067,7 @@ function renderOverview() {
       <div class="kpi"><b>${totalItems}</b><span>匹配规则</span></div>
       <div class="kpi"><b>${occupied}</b><span>占用货位</span></div>
     </div>
-    ${versionCardHTML()}
+    ${sourceCardHTML()}
     <div class="legend">${'ABCDEFGH'.split('').map(a => `
       <div class="lrow" data-area="${a}">
         <span class="sw" style="background:${AREAS[a].color}"></span>
@@ -1834,7 +2090,7 @@ function renderOverview() {
       <button class="bl-inline-edit" id="editBlacklistInline">编辑黑名单</button>
       <div class="bl-note">点按钮前手持命中项会先丢到垃圾点；非手持仍正常分拣。</div>
     </div>
-    <div class="note">右下角白色角标 = 合并编组单元（多物品共用一个点位）；顶部切换 v1 / v2 / v3 / 导入视图，差异按单元名对比；黑名单修改会标记版本，导出 JSON 保存。</div>`;
+    <div class="note">右下角白色角标 = 合并编组单元（多物品共用一个点位）；点击货位可在侧栏编辑该格物品的名称/别名，修改会与别名页实时同步；黑名单修改会标记版本，导出 JSON 保存。导入视图后顶部出现「v3 / 导入」切换。</div>`;
   side.querySelectorAll('.lrow').forEach(el => el.addEventListener('click', () => selectArea(el.dataset.area)));
   side.querySelectorAll('.lrow').forEach(el => el.addEventListener('mouseenter', () => { if (!selectedArea) highlightArea(el.dataset.area, true); }));
   side.querySelectorAll('.lrow').forEach(el => el.addEventListener('mouseleave', () => { if (!selectedArea) highlightArea(null, false); }));
@@ -1888,22 +2144,47 @@ function renderUnit() {
   const u = selectedUnit;
   const tag = u.type === 'enchant' ? '附魔书' : u.type === 'potion' ? '药水' : '物品';
   const back = selectedArea ? `<button class="back" id="backArea">← ${selectedArea} 区</button>` : `<button class="back" id="backAll">← 全部区</button>`;
+  const targets = aliasTargetsOf(u);
+  const aliasTargets = [...targets.bases, ...targets.variants];
   side.innerHTML = `${back}
     <h2>${u.label}</h2>
     <div class="meta">${u.area} · ${u.side} 第 ${u.slot ?? '—'} 格 · ${tag}</div>
     <div class="tagrow"><span class="tag ${u.type}">${tag}</span>${isMerged(u) ? '<span class="tag merged">合并编组</span>' : ''}${!iconItem(u) ? '<span class="tag">名称展示</span>' : ''}<span class="tag">${u.count} 条规则</span><span class="tag">${u.items.length} 种物品</span></div>
+    <div class="unit-actions"><button type="button" class="copy-find" id="copyPoint" title="复制该点位的货位、坐标与朝向，方便发给其他人定位">复制点位信息</button></div>
     <div class="special">
       <div><b>点位</b> (${u.p.x.toFixed(2)}, ${u.p.y}, ${u.p.z.toFixed(2)})</div>
       <div><b>朝向</b> yaw ${u.p.yaw} / pitch ${u.p.pitch}</div>
       <div><b>货位</b> ${u.area}-${u.side} #${u.slot ?? '—'}</div>
-      ${v1MoveHTML(u)}
     </div>
+    ${aliasSectionHTML(u)}
     <h3>变体 / 规则</h3>
     <div class="vlist">${u.rules.map(r => `<div class="vrow"><span class="v1">${variantLabel(r.match, u)}</span><span class="v2">${variantSub(r.match, u)}</span></div>`).join('')}</div>`;
   const ba = side.querySelector('#backArea');
   if (ba) ba.addEventListener('click', () => selectArea(selectedArea));
   const ball = side.querySelector('#backAll');
   if (ball) ball.addEventListener('click', resetSel);
+  side.querySelectorAll('[data-at]').forEach(el => el.addEventListener('click', () => {
+    const target = aliasTargets[Number(el.dataset.at)];
+    if (target) openAliasEditor(target);
+  }));
+  const copyPointBtn = side.querySelector('#copyPoint');
+  if (copyPointBtn) copyPointBtn.addEventListener('click', () => copyPointInfo(u));
+  const saveBtn = side.querySelector('#aliasSave');
+  if (saveBtn) saveBtn.addEventListener('click', saveAliasEditor);
+  const cancelBtn = side.querySelector('#aliasCancel');
+  if (cancelBtn) cancelBtn.addEventListener('click', closeAliasEditor);
+  const deleteBtn = side.querySelector('#aliasDelete');
+  if (deleteBtn) deleteBtn.addEventListener('click', deleteAliasEntry);
+  const aliasNameInput = side.querySelector('#aliasNameInput');
+  if (aliasNameInput) {
+    aliasNameInput.addEventListener('input', () => { if (aliasEditor) aliasEditor.name = aliasNameInput.value; });
+    aliasNameInput.addEventListener('blur', () => setTimeout(flushAliasPendingRemote, 0));
+  }
+  const aliasInput = side.querySelector('#aliasAliasInput');
+  if (aliasInput) {
+    aliasInput.addEventListener('input', () => { if (aliasEditor) aliasEditor.aliasesText = aliasInput.value; });
+    aliasInput.addEventListener('blur', () => setTimeout(flushAliasPendingRemote, 0));
+  }
 }
 
 // ---------- 版本 / 加载 ----------
@@ -1913,6 +2194,7 @@ function setVerBusy(on) {
   updateDataUI();
 }
 function updateVerButtons() {
+  if (verSwitch) verSwitch.hidden = !importedView;
   verButtons.forEach(b => {
     const on = b.dataset.ver === currentVer;
     b.classList.toggle('on', on);
@@ -1929,15 +2211,14 @@ function updateVerButtons() {
   }
 }
 function updateSub() {
-  const tag = currentVer === 'v1' ? 'v1 · 冻结' : currentVer === 'v2' ? 'v2 · 冻结' : currentVer === IMPORTED_VER ? '导入 · 临时' : 'v3 · 当前';
+  const tag = currentVer === IMPORTED_VER ? '导入 · 临时' : 'v3 · 当前';
   const dirty = currentVer !== IMPORTED_VER && dirtyViews.has(currentVer) ? ' · 黑名单已修改' : '';
-  const diff = currentVer === 'v1' ? '' : ` · ${diffSummaryText()}`;
   document.getElementById('sub').textContent =
-    `${tag} · ${units.length} 个存储单元 · ${ruleCount} 条规则${dirty}${diff} · 880 格（8 区 × 2 侧 × 55）`;
+    `${tag} · ${units.length} 个存储单元 · ${ruleCount} 条规则${dirty} · 880 格（8 区 × 2 侧 × 55）`;
 }
 function showLoadError(ver, e) {
   const err = document.getElementById('err');
-  err.innerHTML = `无法加载 <b>${VER_FILES[ver] || ver}</b>：${e.message}<br>请在本目录运行 <b>python -m http.server 8000</b>，再访问 <b>http://localhost:8000/partition-2d.html</b>；手机访问请改用 <b>python -m http.server 8000 --bind 0.0.0.0</b>，并用手机打开 <b>http://电脑局域网IP:8000/partition-2d.html</b>。<button id="retry">重试</button>`;
+  err.innerHTML = `无法加载 <b>${VER_FILES[ver] || ver}</b>：${e.message}<br>请在项目根目录运行 <b>python -m http.server 8000</b>，再访问 <b>http://localhost:8000/viewer/partition-2d.html</b>；手机访问请改用 <b>python -m http.server 8000 --bind 0.0.0.0</b>，并用手机打开 <b>http://电脑局域网IP:8000/viewer/partition-2d.html</b>。<button id="retry">重试</button>`;
   err.style.display = '';
   if (!loadedVer) {
     document.getElementById('sub').textContent = '点位数据未加载';
@@ -1964,14 +2245,6 @@ async function fetchVersion(ver, opts = {}) {
   versionData.set(ver, data);
   return data;
 }
-async function ensureV1() {
-  if (versionData.has('v1')) return;
-  try { await fetchVersion('v1'); } catch (_) { /* v1 缺失时仅关闭对比 */ }
-}
-async function ensureV2() {
-  if (versionData.has('v2')) return;
-  try { await fetchVersion('v2'); } catch (_) { /* v2 缺失时仅关闭对比 */ }
-}
 function applyPointsData(data, opts = {}) {
   const prevSel = opts.prevSel !== undefined ? opts.prevSel : (selectedUnit ? selectedUnit.label : null);
   const prevArea = opts.prevArea !== undefined ? opts.prevArea : selectedArea;
@@ -1982,7 +2255,6 @@ function applyPointsData(data, opts = {}) {
     button:data.button, ready:data.ready, readyButton:data.readyButton,
   };
   buildUnits(data.items);
-  recomputeDiff();
   searchBtn.disabled = false;
   dataBtn.disabled = false;
   updateVerButtons();
@@ -2003,6 +2275,7 @@ function applyPointsData(data, opts = {}) {
   renderSide();
   updateSub();
   updateDataUI();
+  if (!deepLinkDone) applyDeepLink();
 }
 async function loadVersion(ver, opts = {}) {
   if (loadingVer) return false;
@@ -2014,25 +2287,96 @@ async function loadVersion(ver, opts = {}) {
   const keepView = opts.keepView !== false && loadedVer !== null;
   try {
     const data = await fetchVersion(ver, {force: ver === 'v3', disk: !!opts.disk});
-    if (ver === 'v3') await ensureV2();
-    if (ver === 'v2' || ver === IMPORTED_VER) await ensureV1();
     currentVer = ver;
     loadedVer = ver;
     applyPointsData(data, {prevSel, prevArea, keepView});
     return true;
   } catch (e) {
-    if (ver === 'v2' && importedView && !loadedVer) {
-      versionData.set(IMPORTED_VER, importedView.data);
-      currentVer = IMPORTED_VER;
-      loadedVer = IMPORTED_VER;
-      applyPointsData(importedView.data, {keepView: false});
-    }
     showLoadError(ver, e);
     return false;
   } finally {
     loadingVer = null;
     setVerBusy(false);
   }
+}
+// ---------- 跨标签同步（黑名单 / 导入视图）与深链 ----------
+const syncTimers = { blacklist: null, imported: null };
+function scheduleSync(kind) {
+  if (syncTimers[kind]) clearTimeout(syncTimers[kind]);
+  syncTimers[kind] = setTimeout(() => {
+    syncTimers[kind] = null;
+    if (kind === 'blacklist') onRemoteBlacklist();
+    else onRemoteImport();
+  }, 200);
+}
+function onRemoteBlacklist() {
+  if (dataBusy || loadingVer) return;
+  blacklistOverrides = {};
+  dirtyViews.delete('v3');
+  loadBlacklistOverrides();
+  const data = versionData.get('v3');
+  if (data) {
+    const original = blacklistOriginals.get('v3') || blacklistOf(data);
+    const o = blacklistOverrides.v3;
+    data.blacklist = cloneBlacklist(o ? o.value : original);
+    if (o) dirtyViews.add('v3'); else dirtyViews.delete('v3');
+  }
+  updateVerButtons();
+  updateDataUI();
+  updateSub();
+  if (!aliasEditor) renderSide();
+  showToast('黑名单已从其他标签页同步');
+}
+function onRemoteImport() {
+  if (dataBusy || loadingVer) return;
+  let raw = null;
+  try { raw = localStorage.getItem(DATA_CACHE_KEY); } catch (_) {}
+  const had = !!importedView;
+  if (!raw) {
+    if (!had) return;
+    importedView = null;
+    versionData.delete(IMPORTED_VER);
+    updateVerButtons();
+    updateSub();
+    if (currentVer === IMPORTED_VER) loadVersion('v3', {keepView: true});
+    showToast('导入视图已在其他标签页删除');
+    return;
+  }
+  loadCachedImport();
+  if (!importedView) return;
+  versionData.set(IMPORTED_VER, importedView.data);
+  updateVerButtons();
+  updateSub();
+  if (currentVer === IMPORTED_VER) applyPointsData(importedView.data, {keepView: true});
+  showToast(had ? '导入视图已从其他标签页更新' : '其他标签页已导入视图');
+}
+function setupSyncWatchers() {
+  if (!WS) return;
+  WS.watchKey(BLACKLIST_STORE_KEY, () => scheduleSync('blacklist'));
+  WS.watchKey(DATA_CACHE_KEY, () => scheduleSync('imported'));
+  if (SYNC_BUS) {
+    SYNC_BUS.subscribe(msg => {
+      if (!msg) return;
+      if (msg.type === 'blacklist') scheduleSync('blacklist');
+      else if (msg.type === 'imported') scheduleSync('imported');
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) setTimeout(flushAliasPendingRemote, 0);
+  });
+}
+function applyDeepLink() {
+  deepLinkDone = true;
+  let params;
+  try { params = new URLSearchParams(location.search); } catch { return; }
+  const unitKey = (params.get('unit') || '').trim().toUpperCase()
+    .replace(/^([A-H])-?([LR])-?(\d+)$/, '$1-$2-$3');
+  const itemId = (params.get('item') || '').trim().toLowerCase().replace(/^minecraft:/, '');
+  let unit = unitKey ? unitBySlot.get(unitKey) || null : null;
+  if (!unit && itemId) unit = units.find(u => u.items.includes(itemId)) || null;
+  if (!unit) return;
+  selectUnit(unit);
+  focusArea(unit.area);
 }
 verSwitch.addEventListener('click', e => {
   const b = e.target.closest('button[data-ver]');
@@ -2044,6 +2388,8 @@ verSwitch.addEventListener('click', e => {
 });
 loadBlacklistOverrides();
 loadCachedImport();
+loadAliases();
+setupSyncWatchers();
 loadVersion('v3', {keepView: false});
 </script>
 </body>

@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1eee7">
+<link rel="icon" href="data:,">
+<title>仓库物品名/别名配置</title>
+<style>
+:root{
+  --bg:#f1eee7;--panel:#fff;--ink:#1e242b;--muted:#6b7280;--line:#e7e1d6;
+  --soft:#faf8f3;--accent:#1f2937;--ok:#166534;--warn:#92400e;--err:#b91c1c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
+header{padding:20px 24px 6px}
+h1{margin:0;font-size:20px;letter-spacing:.2px}
+.sub{margin-top:4px;color:var(--muted);font-size:12.5px}
+.sub code{font-size:12px}
+.topline{display:flex;align-items:center;gap:12px}
+.topline h1{flex:1;min-width:0}
+a.navlink{display:inline-flex;align-items:center;border:1px solid #d8d3c8;background:#fff;border-radius:8px;padding:5px 11px;font-size:12.5px;color:#374151;text-decoration:none;white-space:nowrap}
+a.navlink:hover{background:var(--soft)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 24px 10px}
+button.ghost,.filebtn{display:inline-flex;align-items:center;border:1px solid #d8d3c8;background:#fff;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;color:#374151;text-decoration:none}
+button.ghost:hover,.filebtn:hover{background:var(--soft)}
+button.ghost:disabled{opacity:.45;cursor:default;background:#fff}
+button.primary{border-color:var(--accent);background:var(--accent);color:#fff}
+button.primary:hover{background:#111827}
+button.danger{border-color:#fecaca;color:var(--err);background:#fff}
+button.danger:hover{background:#fef2f2}
+.save-state{margin-left:auto;color:#6b7280;font-size:11.5px;white-space:nowrap}
+.filebtn input{display:none}
+#notice{margin:0 24px 10px;padding:8px 12px;border-radius:10px;font-size:12.5px;display:none}
+#notice.on{display:block}
+#notice.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+#notice.warn{background:#fffbeb;color:var(--warn);border:1px solid #fde68a}
+#notice.err{background:#fef2f2;color:var(--err);border:1px solid #fecaca}
+main.app{display:grid;grid-template-columns:minmax(230px,.95fr) minmax(240px,1.05fr) minmax(300px,1.6fr);gap:14px;padding:0 24px 24px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.panel-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.panel-head h2{margin:0;font-size:13.5px;font-weight:600}
+.panel-head .meta{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.searchline{padding:8px 10px;border-bottom:1px solid var(--line)}
+.searchline input{width:100%;height:34px;border:1px solid #d8d3c8;border-radius:8px;padding:0 10px;font:inherit;background:#fff;outline:none}
+.searchline input:focus{border-color:#9ca3af}
+.list{overflow:auto;max-height:calc(100vh - 250px);padding:6px}
+.row{position:relative;display:flex;gap:8px;align-items:center;width:100%;border:1px solid transparent;border-radius:9px;padding:7px 9px;cursor:pointer;background:transparent;text-align:left}
+.row:hover{background:var(--soft);border-color:var(--line)}
+.row.on{background:#eef2ff;border-color:#c7d2fe}
+.row .main{min-width:0;flex:1}
+.row .main b{display:block;font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .main small{display:block;color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .side{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+.row .side em{font-style:normal;color:#6b7280;font-size:11px;white-space:nowrap}
+.badge{display:inline-block;border-radius:999px;padding:0 6px;font-size:10.5px;line-height:17px;background:#f3f4f6;color:#4b5563;white-space:nowrap}
+.badge.variant{background:#fef3c7;color:#92400e}
+.badge.added{background:#dcfce7;color:#166534}
+.badge.warn{background:#fee2e2;color:#991b1b}
+.del{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:6px;display:none;align-items:center;justify-content:center;color:#9ca3af;font-size:15px;line-height:1}
+.row:hover .del,.row.on .del{display:flex}
+.del:hover{background:#fee2e2;color:var(--err)}
+.empty{padding:24px 16px;text-align:center;color:#8b857a;font-size:12.5px}
+.hint{margin:10px;padding:10px 12px;border:1px dashed #d8d3c8;border-radius:10px;color:#6b7280;font-size:12.5px;background:var(--soft)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:#4b5563;margin-bottom:4px}
+.field input,.field textarea{width:100%;border:1px solid #d8d3c8;border-radius:8px;padding:7px 9px;font:inherit;background:#fff;outline:none}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus,.field textarea:focus{border-color:#9ca3af}
+.field input[readonly]{background:#f9fafb;color:#6b7280}
+.editor-body{padding:12px}
+.variant-box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:12px;font-size:12.5px}
+.variant-box b{font-size:12.5px}
+.variant-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:150px;overflow:auto}
+.variant-list button{border:1px solid #d8d3c8;background:#fff;border-radius:999px;padding:3px 9px;font:inherit;font-size:11.5px;color:#374151;cursor:pointer}
+.variant-list button:hover{background:var(--soft)}
+.variant-list button.added{opacity:.5;cursor:default;text-decoration:line-through}
+.variant-head{display:flex;align-items:center;gap:8px;margin-top:10px}
+.variant-head b{font-size:12.5px}
+.variant-head button{margin-left:auto;border:1px solid #d8d3c8;background:#fff;border-radius:999px;padding:2px 9px;font:inherit;font-size:11.5px;cursor:pointer}
+.preview{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;font-size:12.5px;color:#334155;margin:10px 0}
+.preview b{color:#0f172a}
+.preview .multi{color:var(--warn)}
+.preview-actions{margin:-2px 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+a.maplink,button.maplink{display:inline-flex;align-items:center;border:1px solid #d8d3c8;background:#fff;border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;color:#374151;text-decoration:none;cursor:pointer}
+a.maplink:hover,button.maplink:hover{background:var(--soft)}
+.test-body{padding:12px}
+.test-input{display:flex;gap:8px}
+.test-input input{flex:1;height:38px;border:1px solid #d8d3c8;border-radius:9px;padding:0 11px;font:inherit;outline:none}
+.test-input button{flex:0 0 auto;height:38px}
+.test-input input:focus{border-color:#9ca3af}
+.test-results{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.test-row{display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--soft)}
+.test-row .score{flex:0 0 auto;font-size:11px;color:#6b7280;min-width:36px}
+.test-row .txt{min-width:0;flex:1}
+.test-row .txt b{font-size:12.5px}
+.test-row .txt small{display:block;color:var(--muted);font-size:11px}
+.test-row .loc{flex:0 0 auto;font-size:11px;color:#4b5563;max-width:40%;text-align:right;word-break:break-all}
+.reply{margin-top:10px;padding:9px 10px;border-radius:9px;background:#111827;color:#e5e7eb;font-size:12.5px;word-break:break-all}
+.reply code{color:#fef3c7;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+footer{padding:0 24px 24px;color:#8b857a;font-size:11.5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+/* 宽屏：整屏固定布局，列表与右栏各自滚动，页面本身不滚动 */
+@media(min-width:1001px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  header,.toolbar,#notice,footer{flex:0 0 auto}
+  main.app{flex:1 1 auto;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr);padding-bottom:14px}
+  .panel{min-height:0}
+  .list{flex:1 1 auto;min-height:0;max-height:none}
+  .stack{min-height:0;overflow:auto;padding-right:2px}
+  .stack>.panel{flex:0 0 auto}
+  footer{padding:0 24px 16px}
+}
+@media(max-width:1000px){
+  main.app{grid-template-columns:320px minmax(0,1fr)}
+  .stack{grid-column:1 / -1}
+  .list{max-height:calc(100vh - 250px)}
+  .stack{overflow:visible}
+}
+@media(max-width:820px){
+  header{padding:16px 14px 4px}
+  .toolbar{padding:10px 14px 8px}
+  #notice{margin:0 14px 8px}
+  main.app{grid-template-columns:1fr;padding:0 14px 18px}
+  .list{max-height:48vh}
+  .stack{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <h1>仓库物品名 / 别名配置</h1>
+    <a class="navlink" href="./index.html">← 导航</a>
+  </div>
+  <div class="sub">从 <code>data/item_map.csv</code> 生成基础条目；给物品补充中文名、俚语、口头禅与附魔/药水变体，导出 <code>warehouse-items.json</code> 给 warehouse-bot 的 <code>/wh find</code> 使用。修改自动保存，并与地图页及其它标签页实时同步。</div>
+</header>
+
+<div class="toolbar">
+  <label class="filebtn primary">从 CSV 生成 / 刷新目录<input id="csvFile" type="file" accept=".csv,text/csv"></label>
+  <button class="ghost" id="generateBase" disabled>补齐基础条目</button>
+  <label class="filebtn">导入配置 JSON<input id="importFile" type="file" accept=".json,application/json"></label>
+  <button class="ghost primary" id="exportJson" disabled>导出 warehouse-items.json</button>
+  <button class="ghost danger" id="clearAll">清空配置</button>
+  <span class="save-state" id="saveState"></span>
+</div>
+<div id="notice" role="status"></div>
+
+<main class="app">
+  <section class="panel">
+    <div class="panel-head"><h2>物品目录</h2><span class="meta" id="catalogMeta">未加载</span></div>
+    <div class="searchline"><input id="catalogSearch" type="search" autocomplete="off" spellcheck="false" placeholder="搜索中文名 / 物品 ID…"></div>
+    <div class="list" id="catalogList"><div class="empty">正在加载 data/item_map.csv…</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>配置条目</h2><span class="meta" id="entriesMeta">0 条</span></div>
+    <div class="searchline"><input id="entrySearch" type="search" autocomplete="off" spellcheck="false" placeholder="过滤名称 / ID / 别名…"></div>
+    <div class="list" id="entriesList"><div class="empty">还没有条目</div></div>
+  </section>
+
+  <section class="stack">
+    <div class="panel">
+      <div class="panel-head"><h2>编辑条目</h2><span class="meta" id="editorMeta"></span></div>
+      <div class="editor-body" id="editorBody"><div class="hint">从左侧物品目录或中间配置条目选择一个物品开始编辑。</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>搜索测试</h2><span class="meta">模拟 /wh find</span></div>
+      <div class="test-body">
+        <div class="test-input"><input id="testInput" type="search" autocomplete="off" spellcheck="false" placeholder="输入玩家可能发的关键词，如：钻、钻剑、回血"><button class="ghost" id="copyTest" type="button" title="复制 /wh find 指令">复制指令</button></div>
+        <div class="test-results" id="testResults"><div class="empty">输入关键词查看匹配结果与预计回复</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  位置预览来自 <code>data/item_map.csv</code>（area/side/slot），最终以 bot 实际点位与规则为准；配置自动保存到浏览器，并通过 localStorage + BroadcastChannel 与其他标签页同步（需本地 HTTP 打开；导出仍走下载）。
+</footer>
+
+<script src="assets/clipboard.js"></script>
+<script src="assets/warehouse-store.js"></script>
+<script>
+'use strict';
+
+/* 共享存储与纯函数：viewer/assets/warehouse-store.js（与地图页共用同一份真源）。 */
+const WS = window.WarehouseStore;
+const { normalizeId, normalizeRegistry, dedupeAliases, parseAliasText,
+  normalizeVariant, variantKey, entryKey, sanitizeEntries } = WS;
+
+
+/* 中文名映射与 tools/attributes.js 保持同步；新增附魔/效果时记得同步这里。 */
+const ENCHANT_CN = {
+  mending:'经验修补',unbreaking:'耐久',efficiency:'效率',fortune:'时运',silk_touch:'精准采集',
+  sharpness:'锋利',smite:'亡灵杀手',bane_of_arthropods:'节肢杀手',knockback:'击退',
+  fire_aspect:'火焰附加',looting:'抢夺',sweeping_edge:'横扫之刃',lunge:'突刺',power:'力量',
+  punch:'冲击',flame:'火矢',infinity:'无限',quick_charge:'快速装填',multishot:'多重射击',
+  piercing:'穿透',loyalty:'忠诚',impaling:'穿刺',riptide:'激流',channeling:'引雷',
+  luck_of_the_sea:'海之眷顾',lure:'饵钓',density:'密度',breach:'破甲',wind_burst:'风爆',
+  protection:'保护',fire_protection:'火焰保护',blast_protection:'爆炸保护',
+  projectile_protection:'弹射物保护',feather_falling:'摔落保护',respiration:'水下呼吸',
+  aqua_affinity:'水下速掘',thorns:'荆棘',depth_strider:'深海探索者',frost_walker:'冰霜行者',
+  soul_speed:'灵魂疾行',swift_sneak:'迅捷潜行',binding_curse:'绑定诅咒',vanishing_curse:'消失诅咒'
+};
+const EFFECT_CN = {
+  absorption:'伤害吸收',bad_omen:'不祥之兆',blindness:'失明',breath_of_the_nautilus:'鹦鹉螺之息',
+  conduit_power:'潮涌能量',darkness:'黑暗',dolphins_grace:'海豚的恩惠',fire_resistance:'抗火',
+  glowing:'发光',haste:'急迫',health_boost:'生命提升',hero_of_the_village:'村庄英雄',hunger:'饥饿',
+  infested:'寄生',instant_damage:'瞬间伤害',instant_health:'瞬间治疗',invisibility:'隐身',
+  jump_boost:'跳跃提升',levitation:'飘浮',luck:'幸运',mining_fatigue:'挖掘疲劳',nausea:'反胃',
+  night_vision:'夜视',oozing:'渗浆',poison:'中毒',raid_omen:'袭击之兆',regeneration:'生命恢复',
+  resistance:'抗性提升',saturation:'饱和',slow_falling:'缓降',slowness:'缓慢',speed:'速度',
+  strength:'力量',trial_omen:'试炼之兆',unluck:'霉运',water_breathing:'水下呼吸',weakness:'虚弱',
+  weaving:'织网',wind_charged:'蓄风',wither:'凋零'
+};
+/** 与 bot 内置表一致；用于 potionId 变体的位置预览。 */
+const POTION_TYPE_EFFECTS = {
+  water:[],mundane:[],thick:[],awkward:[],night_vision:['night_vision'],invisibility:['invisibility'],
+  leaping:['jump_boost'],fire_resistance:['fire_resistance'],swiftness:['speed'],slowness:['slowness'],
+  water_breathing:['water_breathing'],healing:['instant_health'],harming:['instant_damage'],poison:['poison'],
+  regeneration:['regeneration'],strength:['strength'],slow_falling:['slow_falling'],luck:['luck'],
+  turtle_master:['slowness','resistance','weakness'],weakness:['weakness'],weaving:['weaving'],
+  oozing:['oozing'],infested:['infested'],wind_charged:['wind_charged'],freezing:['freezing']
+};
+
+const DRAFT_KEY = WS.DATA_KEY;
+const MAX_CATALOG_ROWS = 120;
+const MAX_ENTRY_ROWS = 200;
+const MAX_TEST_RESULTS = 3;
+
+const state = {
+  rows: [],
+  catalog: new Map(),
+  items: [],
+  selectedKey: null,
+  catalogQuery: '',
+  entryQuery: '',
+  testQuery: '',
+  draftSavedAt: 0,
+  validationNotice: false,
+  saveTimer: null,
+  entriesTimer: null,
+  dirtyKeys: new Set(),
+  deletedKeys: new Set(),
+  replaceAll: false,
+  pendingRemote: null
+};
+
+const ALIAS_STORE = WS.create({ key: DRAFT_KEY });
+
+/* ---------- 基础工具 ---------- */
+function esc(value){
+  return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function normalizeSearchText(raw){
+  return String(raw || '').trim().toLowerCase().replace(/^minecraft:/, '').replace(/[\s_-]+/g, '');
+}
+function formatTime(ms){
+  if (!ms) return '';
+  try { return new Date(ms).toLocaleString('zh-CN', {hour12:false}); } catch { return ''; }
+}
+function setNotice(text, kind){
+  const el = document.getElementById('notice');
+  state.validationNotice = false;
+  if (!text) { el.className = ''; el.textContent = ''; return; }
+  el.className = 'on ' + (kind || 'warn');
+  el.textContent = text;
+}
+
+/* ---------- CSV / 目录 ---------- */
+function parseCsv(text){
+  const src = String(text || '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < src.length; i += 1) {
+    const c = src[i];
+    if (quoted) {
+      if (c === '"') {
+        if (src[i + 1] === '"') { field += '"'; i += 1; }
+        else quoted = false;
+      } else field += c;
+      continue;
+    }
+    if (c === '"') { quoted = true; continue; }
+    if (c === ',') { row.push(field); field = ''; continue; }
+    if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; continue; }
+    if (c === '\r') continue;
+    field += c;
+  }
+  if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function loadCatalogFromText(text){
+  const table = parseCsv(text);
+  if (!table.length) throw new Error('CSV 为空');
+  const header = table[0].map(h => String(h || '').trim());
+  const idx = new Map(header.map((h, i) => [h, i]));
+  const required = ['item_id', 'name_cn', 'match_type', 'match_detail', 'area', 'side', 'slot'];
+  for (const key of required) {
+    if (!idx.has(key)) throw new Error('CSV 缺少列：' + key);
+  }
+  const cell = (row, key) => String(row[idx.get(key)] ?? '').trim();
+  const rows = [];
+  for (let i = 1; i < table.length; i += 1) {
+    const raw = table[i];
+    if (!raw || raw.length < 2) continue;
+    const itemId = normalizeId(cell(raw, 'item_id'));
+    if (!itemId) continue;
+    rows.push({
+      item_id: itemId,
+      name_cn: cell(raw, 'name_cn'),
+      match_type: cell(raw, 'match_type').toLowerCase(),
+      match_detail: cell(raw, 'match_detail'),
+      area: cell(raw, 'area'),
+      side: cell(raw, 'side'),
+      slot: cell(raw, 'slot')
+    });
+  }
+  if (!rows.length) throw new Error('CSV 没有有效数据行');
+  state.rows = rows;
+  state.catalog = buildCatalog(rows);
+}
+
+function buildCatalog(rows){
+  const catalog = new Map();
+  const addGroup = (item, kind, key, nameCn, row) => {
+    const mapKey = kind + ':' + key;
+    let group = item.variants.get(mapKey);
+    if (!group) {
+      group = {kind, key, nameCn: nameCn || key, rows: []};
+      item.variants.set(mapKey, group);
+    }
+    group.rows.push(row);
+  };
+
+  for (const row of rows) {
+    let item = catalog.get(row.item_id);
+    if (!item) {
+      item = {id: row.item_id, name: row.name_cn || row.item_id, plain: null, variants: new Map(), rows: []};
+      catalog.set(row.item_id, item);
+    }
+    item.rows.push(row);
+    if (row.match_type === 'name' || row.match_type === 'fallback') {
+      item.plain = row;
+      if (row.name_cn) item.name = row.name_cn;
+      continue;
+    }
+    if (row.match_type === 'enchantments') {
+      const key = normalizeRegistry(row.match_detail.split(':')[0]);
+      if (key) addGroup(item, 'enchant', key, ENCHANT_CN[key], row);
+      continue;
+    }
+    if (row.match_type === 'effects') {
+      const parts = row.match_detail.split(':');
+      const key = normalizeRegistry(parts.length > 1 ? parts.slice(1).join(':') : parts[0]);
+      if (key) addGroup(item, 'effect', key, EFFECT_CN[key], row);
+      continue;
+    }
+    if (row.match_type === 'customname') {
+      const key = row.match_detail.trim();
+      if (key) addGroup(item, 'custom', key, key, row);
+    }
+  }
+
+  return catalog;
+}
+
+function catalogItems(){
+  return [...state.catalog.values()].sort((a, b) => a.name.localeCompare(b.name, 'zh'));
+}
+
+function slotText(row){
+  return `${row.area}区${row.side}侧${row.slot}槽`;
+}
+function distinctSlots(rows){
+  const seen = new Set();
+  const out = [];
+  for (const row of rows) {
+    const text = slotText(row);
+    if (seen.has(text)) continue;
+    seen.add(text);
+    out.push(text);
+  }
+  return out;
+}
+function potionEffectsOf(typeName){
+  const base = normalizeRegistry(typeName).replace(/^(?:long|strong)_/, '');
+  return POTION_TYPE_EFFECTS[base] || [];
+}
+
+function matchingVariantRows(item, variant){
+  const out = [];
+  const enchantNames = new Set(variant.enchantments || []);
+  const effectNames = new Set((variant.effects || []).filter(e => typeof e === 'string').map(normalizeRegistry));
+  const effectIds = new Set((variant.effects || []).filter(e => typeof e === 'number'));
+  if (variant.potionId !== undefined) {
+    for (const name of potionEffectsOf(variant.potionId)) effectNames.add(name);
+  }
+  const customName = variant.customName || '';
+
+  for (const row of item.rows) {
+    if (row.match_type === 'enchantments' && enchantNames.size > 0) {
+      const key = normalizeRegistry(row.match_detail.split(':')[0]);
+      if (enchantNames.has(key)) out.push(row);
+      continue;
+    }
+    if (row.match_type === 'effects' && (effectNames.size > 0 || effectIds.size > 0)) {
+      const parts = row.match_detail.split(':');
+      const id = Number(parts[0]);
+      const name = normalizeRegistry(parts.slice(1).join(':'));
+      if (effectNames.has(name) || effectIds.has(id)) out.push(row);
+      continue;
+    }
+    if (row.match_type === 'customname' && customName) {
+      if (row.match_detail.trim() === customName) out.push(row);
+    }
+  }
+  return out;
+}
+
+function variantKindOf(item){
+  let enchant = false, effect = false;
+  for (const group of item.variants.values()) {
+    if (group.kind === 'enchant') enchant = true;
+    else if (group.kind === 'effect') effect = true;
+  }
+  if (enchant && effect) return 'mixed';
+  if (effect) return 'potion';
+  if (enchant) return 'enchantment';
+  return 'mixed';
+}
+
+function locationForEntry(entry){
+  const item = state.catalog.get(normalizeId(entry.id));
+  if (!item) return {kind: 'not-found'};
+
+  if (!entry.variant) {
+    if (item.plain) return {kind: 'location', text: slotText(item.plain)};
+    if (item.variants.size > 0) return {kind: 'variant', variantKind: variantKindOf(item)};
+    return {kind: 'not-found'};
+  }
+
+  const rows = matchingVariantRows(item, entry.variant);
+  if (!rows.length) {
+    // 没有命中任何变体规则时，与 bot 一样回退到仅含物品名的普通/fallback 规则。
+    if (item.plain) return {kind: 'location', text: slotText(item.plain)};
+    return {kind: 'variant-not-found'};
+  }
+  const slots = distinctSlots(rows);
+  if (slots.length === 1) return {kind: 'location', text: slots[0]};
+  return {kind: 'ambiguous', slots};
+}
+
+/** 跳到地图页并选中该条目所在的货位；无位置时退回按物品 ID 定位。 */
+function mapHrefForEntry(entry){
+  const item = state.catalog.get(normalizeId(entry.id));
+  let rows = [];
+  if (item) {
+    rows = entry.variant ? matchingVariantRows(item, entry.variant) : (item.plain ? [item.plain] : item.rows);
+  }
+  const row = rows.find(candidate => candidate.area && candidate.side && candidate.slot);
+  if (row) return `partition-2d.html?unit=${encodeURIComponent(`${row.area}-${row.side}${row.slot}`)}`;
+  return `partition-2d.html?item=${encodeURIComponent(normalizeId(entry.id))}`;
+}
+
+/** 复制 /wh find 指令；button 存在时用按钮文字反馈，否则用顶部 notice。 */
+async function copyFind(text, button){
+  if (!window.ClipboardUtil) { setNotice('复制组件未加载', 'warn'); return false; }
+  const ok = await window.ClipboardUtil.copyText(text);
+  if (button) {
+    const old = button.textContent;
+    button.textContent = ok ? '已复制' : '复制失败';
+    button.disabled = true;
+    setTimeout(() => { button.textContent = old; button.disabled = false; }, 1200);
+  } else {
+    setNotice(ok ? `已复制：${text}` : '复制失败，请手动选择', ok ? 'ok' : 'warn');
+  }
+  return ok;
+}
+
+function variantKindLabel(kind){
+  if (kind === 'enchantment') return '附魔';
+  if (kind === 'potion') return '药水';
+  return '变体';
+}
+function variantSummary(variant){
+  if (!variant) return '基础条目（匹配无附加条件的规则）';
+  const parts = [];
+  if (variant.enchantments) parts.push('附魔：' + variant.enchantments.map(n => `${n}${ENCHANT_CN[n] ? '（' + ENCHANT_CN[n] + '）' : ''}`).join('、'));
+  if (variant.effects) parts.push('效果：' + variant.effects.map(n => `${n}${typeof n === 'string' && EFFECT_CN[n] ? '（' + EFFECT_CN[n] + '）' : ''}`).join('、'));
+  if (variant.potionId !== undefined) parts.push('药水类型：' + variant.potionId);
+  if (variant.customName) parts.push('自定义名：' + variant.customName);
+  if (variant.lore) parts.push('lore：' + variant.lore);
+  return parts.join('；') || '变体';
+}
+
+/* ---------- 搜索评分（与 bot 保持一致） ---------- */
+function withinEditDistance(a, b, max){
+  if (Math.abs(a.length - b.length) > max) return false;
+  let previous = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const substitution = a[i - 1] === b[j - 1] ? 0 : 1;
+      const value = Math.min((previous[j] ?? Infinity) + 1, (current[j - 1] ?? Infinity) + 1, (previous[j - 1] ?? Infinity) + substitution);
+      current.push(value);
+      if (value < rowMin) rowMin = value;
+    }
+    if (rowMin > max) return false;
+    previous = current;
+  }
+  return (previous[b.length] ?? Infinity) <= max;
+}
+function scoreText(text, query, tokens){
+  if (!text) return -1;
+  if (text === query) return 100;
+  if (text.startsWith(query)) return 80;
+  if (text.includes(query)) return 60;
+  if (tokens.length > 1 && tokens.every(t => text.includes(t))) return 50;
+  if (query.length >= (/[^\x00-\x7F]/.test(query) ? 3 : 4)) {
+    const maxDistance = query.length >= 8 ? 2 : 1;
+    if (withinEditDistance(text, query, maxDistance)) return 40;
+  }
+  return -1;
+}
+function searchEntries(query, limit){
+  const normalized = normalizeSearchText(query);
+  if (!normalized) return {matches: [], total: 0};
+  const tokens = String(query).trim().toLowerCase().replace(/^minecraft:/, '').split(/\s+/).map(normalizeSearchText).filter(Boolean);
+  const matches = [];
+  state.items.forEach((entry, index) => {
+    const fields = [normalizeSearchText(entry.id), normalizeSearchText(entry.name), ...(entry.aliases || []).map(normalizeSearchText)];
+    let best = -1;
+    for (const field of fields) best = Math.max(best, scoreText(field, normalized, tokens));
+    if (best >= 0) matches.push({entry, index, score: best});
+  });
+  matches.sort((a, b) => b.score - a.score || Number(!!a.entry.variant) - Number(!!b.entry.variant) || a.index - b.index);
+  return {matches: matches.slice(0, limit), total: matches.length};
+}
+
+function previewLine(entry, withId){
+  const head = withId ? `${entry.name}(${entry.id})` : entry.name;
+  const loc = locationForEntry(entry);
+  switch (loc.kind) {
+    case 'location':
+      return `${head} → ${loc.text}`;
+    case 'variant':
+      return `${head} 按${variantKindLabel(loc.variantKind)}变体分区，请使用更具体的别名或手持物品用 /wh locate 查询`;
+    case 'variant-not-found':
+      return `${head} 未找到对应的分拣规则`;
+    case 'ambiguous':
+      return `${head} → ${loc.slots.slice(0, 3).join(' / ')}${loc.slots.length > 3 ? ` 等 ${loc.slots.length} 个位置` : `（${loc.slots.length} 个位置）`}`;
+    default:
+      return `未收录物品: ${head}`;
+  }
+}
+
+/* ---------- 配置条目操作 ---------- */
+function selectedEntry(){
+  return state.items.find(entry => entryKey(entry) === state.selectedKey) || null;
+}
+function hasBaseEntry(id){
+  return state.items.some(entry => normalizeId(entry.id) === id && !entry.variant);
+}
+function validateEntries(){
+  const errors = [];
+  const seen = new Set();
+  state.items.forEach((entry, index) => {
+    if (!entry.id) errors.push(`第 ${index + 1} 条缺少物品 ID`);
+    if (!entry.name || !entry.name.trim()) errors.push(`第 ${index + 1} 条缺少中文名`);
+    const key = entryKey(entry);
+    if (seen.has(key)) errors.push(`第 ${index + 1} 条重复`);
+    seen.add(key);
+  });
+  return [...new Set(errors)];
+}
+
+function generateBaseEntries(){
+  if (!state.catalog.size) {
+    setNotice('物品目录未加载：请先选择 data/item_map.csv', 'warn');
+    return 0;
+  }
+  let added = 0;
+  for (const item of catalogItems()) {
+    if (hasBaseEntry(item.id)) continue;
+    const entry = {id: item.id, name: item.name, aliases: []};
+    state.items.push(entry);
+    markDirty(entry);
+    added += 1;
+  }
+  if (added > 0) scheduleSave();
+  return added;
+}
+
+function selectCatalogItem(id){
+  const item = state.catalog.get(id);
+  if (!item) return;
+  let entry = state.items.find(candidate => normalizeId(candidate.id) === id && !candidate.variant);
+  if (!entry) {
+    entry = {id, name: item.name, aliases: []};
+    state.items.push(entry);
+    markDirty(entry);
+    scheduleSave();
+  }
+  state.selectedKey = entryKey(entry);
+  renderAll();
+}
+
+function addVariantEntry(itemId, groupMapKey, options = {}){
+  const item = state.catalog.get(itemId);
+  if (!item) return null;
+  const group = item.variants.get(groupMapKey);
+  if (!group) return null;
+
+  const variant = group.kind === 'enchant'
+    ? {enchantments: [group.key]}
+    : group.kind === 'effect'
+      ? {effects: [group.key]}
+      : {customName: group.key};
+  const name = group.kind === 'custom'
+    ? group.nameCn
+    : `${item.name}·${group.nameCn}`;
+  const aliases = dedupeAliases([group.nameCn, group.key]);
+  const candidate = {id: itemId, name, aliases, variant};
+  const key = entryKey(candidate);
+
+  let entry = state.items.find(existing => entryKey(existing) === key);
+  if (!entry) {
+    entry = candidate;
+    state.items.push(entry);
+    markDirty(entry);
+    scheduleSave();
+  }
+  if (!options.silent) {
+    state.selectedKey = entryKey(entry);
+    renderAll();
+  }
+  return entry;
+}
+
+function deleteEntry(key){
+  const entry = state.items.find(candidate => entryKey(candidate) === key);
+  if (!entry) return;
+  if (!confirm(`删除「${entry.name}」这条配置？`)) return;
+  markDeleted(entry);
+  state.items = state.items.filter(candidate => entryKey(candidate) !== key);
+  if (state.selectedKey === key) state.selectedKey = null;
+  scheduleSave();
+  renderAll();
+}
+
+/* ---------- 草稿 ---------- */
+function markDirty(entry){
+  if (!entry) return;
+  const key = entryKey(entry);
+  state.dirtyKeys.add(key);
+  state.deletedKeys.delete(key);
+}
+function markSelectedDirty(){
+  markDirty(selectedEntry());
+}
+function markDeleted(entry){
+  if (!entry) return;
+  const key = entryKey(entry);
+  state.deletedKeys.add(key);
+  state.dirtyKeys.delete(key);
+}
+function scheduleSave(){
+  if (state.saveTimer) clearTimeout(state.saveTimer);
+  state.saveTimer = setTimeout(saveDraft, 250);
+}
+function saveDraft(){
+  state.saveTimer = null;
+  try {
+    const opts = {};
+    if (state.replaceAll) opts.replaceAll = true;
+    else if (state.dirtyKeys.size || state.deletedKeys.size) {
+      opts.dirtyKeys = [...state.dirtyKeys];
+      opts.deletedKeys = [...state.deletedKeys];
+    }
+    const result = ALIAS_STORE.save(state.items, opts);
+    if (!result.persisted) throw new Error('storage unavailable');
+    state.items = result.items;
+    state.draftSavedAt = result.savedAt;
+    state.dirtyKeys.clear();
+    state.deletedKeys.clear();
+    state.replaceAll = false;
+    state.pendingRemote = null;
+    const saveState = document.getElementById('saveState');
+    if (saveState) saveState.textContent = '已自动保存 ' + formatTime(result.savedAt);
+  } catch {
+    setNotice('自动保存失败（浏览器存储不可用）', 'warn');
+  }
+}
+function loadDraft(){
+  const doc = ALIAS_STORE.load();
+  if (!doc) return null;
+  return {items: doc.items, savedAt: doc.savedAt};
+}
+
+/* ---------- 跨标签同步 ---------- */
+function isEditorFocused(){
+  const el = document.activeElement;
+  return !!(el && el.closest && el.closest('#editorBody'));
+}
+function adoptRemote(payload){
+  state.pendingRemote = null;
+  state.items = payload.items;
+  state.draftSavedAt = payload.savedAt || state.draftSavedAt;
+  state.dirtyKeys.clear();
+  state.deletedKeys.clear();
+  state.replaceAll = false;
+  if (state.selectedKey && !state.items.some(entry => entryKey(entry) === state.selectedKey)) {
+    state.selectedKey = null;
+  }
+  renderAll();
+  setNotice('已同步其他标签页的修改', 'ok');
+}
+function onRemoteItems(payload){
+  if (!payload || !Array.isArray(payload.items)) return;
+  if (state.saveTimer || (isEditorFocused() && !document.hidden)) {
+    state.pendingRemote = payload;
+    return;
+  }
+  adoptRemote(payload);
+}
+function flushPendingRemote(){
+  if (!state.pendingRemote) return;
+  if (state.saveTimer || state.dirtyKeys.size || state.deletedKeys.size || isEditorFocused()) return;
+  adoptRemote(state.pendingRemote);
+}
+
+/* ---------- 渲染 ---------- */
+function renderAll(){
+  renderCatalog();
+  renderEntries();
+  renderEditor();
+  renderTest();
+  renderStatus();
+}
+
+function renderCatalog(){
+  const list = document.getElementById('catalogList');
+  const meta = document.getElementById('catalogMeta');
+  if (!state.catalog.size) {
+    meta.textContent = '未加载';
+    list.innerHTML = '<div class="empty">请选择 warehouse-partition 的 <b>data/item_map.csv</b>；用本地 HTTP 打开本页时会自动读取。</div>';
+    return;
+  }
+
+  const query = normalizeSearchText(state.catalogQuery);
+  const all = catalogItems().filter(item => {
+    if (!query) return true;
+    return normalizeSearchText(item.name).includes(query) || normalizeSearchText(item.id).includes(query);
+  });
+  meta.textContent = query ? `匹配 ${all.length} / ${state.catalog.size}` : `${state.catalog.size} 个物品`;
+
+  if (!all.length) {
+    list.innerHTML = '<div class="empty">没有匹配的物品</div>';
+    return;
+  }
+
+  const shown = all.slice(0, MAX_CATALOG_ROWS);
+  list.innerHTML = shown.map(item => {
+    const variantOnly = !item.plain && item.variants.size > 0;
+    const location = item.plain ? slotText(item.plain) : (variantOnly ? '变体分区' : '未收录');
+    const added = hasBaseEntry(item.id);
+    const badges = [];
+    if (item.plain) badges.push('<span class="badge">基础</span>');
+    if (item.variants.size > 0) badges.push('<span class="badge variant">变体</span>');
+    if (!item.plain && item.variants.size === 0) badges.push('<span class="badge warn">未收录</span>');
+    if (added) badges.push('<span class="badge added">已添加</span>');
+    return `<div class="row" role="button" tabindex="0" data-id="${esc(item.id)}">
+      <span class="main"><b>${esc(item.name)}</b><small>${esc(item.id)}</small></span>
+      <span class="side"><em>${esc(location)}</em><span>${badges.join('')}</span></span>
+    </div>`;
+  }).join('') + (all.length > shown.length ? `<div class="hint">仅显示前 ${MAX_CATALOG_ROWS} 条，请用搜索缩小范围。</div>` : '');
+}
+
+function renderEntries(){
+  state.entriesTimer = null;
+  const list = document.getElementById('entriesList');
+  const meta = document.getElementById('entriesMeta');
+  meta.textContent = `${state.items.length} 条`;
+
+  if (!state.items.length) {
+    list.innerHTML = '<div class="empty">还没有条目。点击左侧物品，或选择 CSV 后点“补齐基础条目”。</div>';
+    return;
+  }
+
+  const query = normalizeSearchText(state.entryQuery);
+  const filtered = state.items
+    .map((entry, index) => ({entry, index}))
+    .filter(({entry}) => {
+      if (!query) return true;
+      const fields = [normalizeSearchText(entry.id), normalizeSearchText(entry.name), ...(entry.aliases || []).map(normalizeSearchText)];
+      return fields.some(field => field.includes(query));
+    });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">没有匹配的条目</div>';
+    return;
+  }
+
+  const shown = filtered.slice(0, MAX_ENTRY_ROWS);
+  list.innerHTML = shown.map(({entry}) => {
+    const key = entryKey(entry);
+    const active = key === state.selectedKey ? ' on' : '';
+    const variant = entry.variant
+      ? `<span class="badge variant">${variantKindLabel(entry.variant.enchantments ? 'enchantment' : entry.variant.potionId !== undefined || entry.variant.effects ? 'potion' : 'mixed')}</span>`
+      : '';
+    return `<div class="row${active}" role="button" tabindex="0" data-key="${esc(key)}">
+      <span class="main"><b>${esc(entry.name)}</b><small>${esc(entry.id)}${entry.aliases.length ? ' · ' + esc(entry.aliases.join('/')) : ''}</small></span>
+      <span class="side">${variant}<span class="badge">${entry.aliases.length} 别名</span></span>
+      <span class="del" data-del="${esc(key)}" title="删除">×</span>
+    </div>`;
+  }).join('') + (filtered.length > shown.length ? `<div class="hint">仅显示前 ${MAX_ENTRY_ROWS} 条，请用过滤缩小范围。</div>` : '');
+}
+
+function renderEditor(){
+  const body = document.getElementById('editorBody');
+  const meta = document.getElementById('editorMeta');
+  const entry = selectedEntry();
+  if (!entry) {
+    meta.textContent = '';
+    body.innerHTML = '<div class="hint">从左侧物品目录或中间配置条目选择一个物品开始编辑。</div>';
+    return;
+  }
+
+  const item = state.catalog.get(normalizeId(entry.id));
+  meta.textContent = entry.id;
+  const variantInfo = entry.variant
+    ? `<div class="variant-box"><b>变体条件</b><div class="mono" style="font-size:11.5px;margin-top:4px">${esc(JSON.stringify(entry.variant))}</div><div style="margin-top:5px;color:#6b7280">${esc(variantSummary(entry.variant))}</div></div>`
+    : '<div class="variant-box">基础条目：匹配该 id 下无附加条件的规则（含 nameRegex/fallback）。</div>';
+
+  let variantButtons = '';
+  if (item && item.variants.size > 0) {
+    const groups = [...item.variants.entries()].sort((a, b) => a[1].nameCn.localeCompare(b[1].nameCn, 'zh'));
+    variantButtons = `<div class="variant-head"><b>添加变体条目</b><button type="button" data-add-all="${esc(item.id)}">全部添加</button></div>
+      <div class="variant-list">${groups.map(([mapKey, group]) => {
+        const variant = group.kind === 'enchant' ? {enchantments: [group.key]} : group.kind === 'effect' ? {effects: [group.key]} : {customName: group.key};
+        const exists = state.items.some(candidate => normalizeId(candidate.id) === item.id && variantKey(candidate.variant) === variantKey(variant));
+        const label = group.kind === 'enchant' ? '附魔' : group.kind === 'effect' ? '药水' : '自定义名';
+        return `<button type="button" data-add-variant="${esc(item.id)}|${esc(mapKey)}" class="${exists ? 'added' : ''}">${label}·${esc(group.nameCn)}${exists ? '（已添加）' : ''}</button>`;
+      }).join('')}</div>`;
+  }
+
+  const loc = locationForEntry(entry);
+  let locText = '未收录';
+  if (loc.kind === 'location') locText = loc.text;
+  else if (loc.kind === 'variant') locText = `按${variantKindLabel(loc.variantKind)}变体分区`;
+  else if (loc.kind === 'variant-not-found') locText = '没有匹配到变体规则';
+  else if (loc.kind === 'ambiguous') locText = loc.slots.join(' / ');
+
+  body.innerHTML = `
+    <div class="field"><label>物品 ID</label><input id="editId" readonly value="${esc(entry.id)}"></div>
+    <div class="field"><label>中文名（显示与搜索）</label><input id="editName" value="${esc(entry.name)}" placeholder="如：钻石"></div>
+    <div class="field"><label>别名（每行一个，也支持逗号分隔）</label><textarea id="editAliases" placeholder="钻&#10;小钻石&#10;钻剑">${esc(entry.aliases.join('\n'))}</textarea></div>
+    ${variantInfo}
+    ${variantButtons}
+    <div class="preview"><b>位置预览：</b>${esc(locText)}${loc.kind === 'ambiguous' ? ' <span class="multi">（多个位置）</span>' : ''}<div style="margin-top:4px;color:#64748b;font-size:11.5px">预览来自 item_map.csv，最终以 bot 点位规则为准。</div></div>
+    <div class="preview-actions"><button type="button" class="maplink" id="copyFind" title="复制 /wh find 指令">复制 /wh find</button><a class="maplink" href="${mapHrefForEntry(entry)}" target="_blank" rel="noopener">在地图中查看 ↗</a></div>
+    <button class="ghost danger" id="deleteEntry" type="button">删除此条目</button>
+  `;
+
+  const nameInput = document.getElementById('editName');
+  const aliasInput = document.getElementById('editAliases');
+  nameInput.addEventListener('input', () => {
+    const current = selectedEntry();
+    if (!current) return;
+    current.name = nameInput.value;
+    markDirty(current);
+    scheduleSave();
+    scheduleEntriesRender();
+    updatePreview();
+    renderTest();
+    renderStatus();
+  });
+  nameInput.addEventListener('blur', () => {
+    const current = selectedEntry();
+    if (!current) return;
+    current.name = nameInput.value.trim();
+    nameInput.value = current.name;
+    markDirty(current);
+    scheduleSave();
+    scheduleEntriesRender();
+    updatePreview();
+    flushPendingRemote();
+  });
+  aliasInput.addEventListener('input', () => {
+    const current = selectedEntry();
+    if (!current) return;
+    current.aliases = parseAliasText(aliasInput.value);
+    markDirty(current);
+    scheduleSave();
+    scheduleEntriesRender();
+    renderStatus();
+    renderTest();
+  });
+  aliasInput.addEventListener('blur', () => {
+    const current = selectedEntry();
+    if (!current) return;
+    current.aliases = parseAliasText(aliasInput.value);
+    aliasInput.value = current.aliases.join('\n');
+    markDirty(current);
+    scheduleSave();
+    scheduleEntriesRender();
+    renderStatus();
+    flushPendingRemote();
+  });
+  document.getElementById('deleteEntry').addEventListener('click', () => deleteEntry(entryKey(entry)));
+  const copyFindBtn = document.getElementById('copyFind');
+  if (copyFindBtn) copyFindBtn.addEventListener('click', () => {
+    const current = selectedEntry();
+    if (current) copyFind('/wh find ' + current.name, copyFindBtn);
+  });
+}
+
+function updatePreview(){
+  const entry = selectedEntry();
+  const preview = document.querySelector('.preview');
+  if (!entry || !preview) return;
+  const loc = locationForEntry(entry);
+  let text = '未收录';
+  if (loc.kind === 'location') text = loc.text;
+  else if (loc.kind === 'variant') text = `按${variantKindLabel(loc.variantKind)}变体分区`;
+  else if (loc.kind === 'variant-not-found') text = '没有匹配到变体规则';
+  else if (loc.kind === 'ambiguous') text = loc.slots.join(' / ');
+  preview.innerHTML = `<b>位置预览：</b>${esc(text)}${loc.kind === 'ambiguous' ? ' <span class="multi">（多个位置）</span>' : ''}<div style="margin-top:4px;color:#64748b;font-size:11.5px">预览来自 item_map.csv，最终以 bot 点位规则为准。</div>`;
+}
+
+function scheduleEntriesRender(){
+  if (state.entriesTimer) clearTimeout(state.entriesTimer);
+  state.entriesTimer = setTimeout(() => {
+    renderEntries();
+    renderCatalog();
+  }, 250);
+}
+
+function renderTest(){
+  const results = document.getElementById('testResults');
+  const query = state.testQuery.trim();
+  if (!query) {
+    results.innerHTML = '<div class="empty">输入关键词查看匹配结果与预计回复</div>';
+    return;
+  }
+
+  const {matches, total} = searchEntries(query, MAX_TEST_RESULTS);
+  if (!matches.length) {
+    results.innerHTML = `<div class="empty">没有匹配项</div><div class="reply"><code>${esc(`未找到物品: ${query}（可尝试更短的关键词或物品 ID）`)}</code></div>`;
+    return;
+  }
+
+  const top = matches[0].score;
+  const tied = matches.filter(match => match.score === top);
+  const selected = tied.length === 1 ? [matches[0]] : tied.slice(0, MAX_TEST_RESULTS);
+  const withId = selected.length > 1;
+  const lines = selected.map(({entry}) => previewLine(entry, withId));
+  const suffix = selected.length > 1 ? `（共 ${total} 个匹配，请用更具体的关键词）` : '';
+
+  results.innerHTML = matches.map(({entry, score}) => {
+    const loc = locationForEntry(entry);
+    let locText = '未收录';
+    if (loc.kind === 'location') locText = loc.text;
+    else if (loc.kind === 'variant') locText = `按${variantKindLabel(loc.variantKind)}分区`;
+    else if (loc.kind === 'variant-not-found') locText = '无变体规则';
+    else if (loc.kind === 'ambiguous') locText = `${loc.slots.length} 个位置`;
+    return `<div class="test-row"><span class="score">${score}</span><span class="txt"><b>${esc(entry.name)}</b><small>${esc(entry.id)}${entry.aliases.length ? ' · ' + esc(entry.aliases.join('/')) : ''}</small></span><span class="loc">${esc(locText)}</span></div>`;
+  }).join('') + `<div class="reply">预计回复：<code>${esc(lines.join('；') + suffix)}</code></div>`;
+}
+
+function renderStatus(){
+  const errors = validateEntries();
+  const aliasCount = state.items.reduce((sum, entry) => sum + entry.aliases.length, 0);
+  const variantCount = state.items.filter(entry => entry.variant).length;
+  const status = document.getElementById('editorMeta');
+  const entriesMeta = document.getElementById('entriesMeta');
+  entriesMeta.textContent = `${state.items.length} 条 · ${aliasCount} 别名 · ${variantCount} 变体`;
+  document.getElementById('generateBase').disabled = !state.catalog.size;
+  document.getElementById('exportJson').disabled = state.items.length === 0 || errors.length > 0;
+
+  if (errors.length > 0) {
+    setNotice(`配置有 ${errors.length} 个问题：${errors.slice(0, 3).join('；')}`, 'err');
+    state.validationNotice = true;
+  } else if (state.validationNotice) {
+    setNotice('', '');
+  }
+  if (status && !selectedEntry()) status.textContent = '';
+}
+
+/* ---------- 导入 / 导出 ---------- */
+function exportJson(){
+  const errors = validateEntries();
+  if (errors.length) {
+    setNotice(`无法导出：${errors[0]}`, 'err');
+    return;
+  }
+  const payload = {
+    items: state.items.map(entry => ({
+      id: entry.id,
+      name: entry.name,
+      aliases: entry.aliases,
+      ...(entry.variant ? {variant: entry.variant} : {})
+    }))
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], {type: 'application/json;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'warehouse-items.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  setNotice(`已导出 ${state.items.length} 条到 warehouse-items.json`, 'ok');
+}
+
+function importJsonFile(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result || ''));
+      const items = sanitizeEntries(data && data.items);
+      state.items = items;
+      state.selectedKey = null;
+      state.replaceAll = true;
+      state.dirtyKeys.clear();
+      state.deletedKeys.clear();
+      scheduleSave();
+      renderAll();
+      setNotice(`已导入 ${items.length} 条配置`, 'ok');
+    } catch (error) {
+      setNotice(`导入失败：${error.message}`, 'err');
+    }
+  };
+  reader.onerror = () => setNotice('读取文件失败', 'err');
+  reader.readAsText(file, 'utf-8');
+}
+
+async function loadCsvFromUrl(){
+  try {
+    const response = await fetch('../data/item_map.csv', {cache: 'no-store'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    loadCatalogFromText(await response.text());
+    return true;
+  } catch (error) {
+    setNotice(`未能自动读取 ../data/item_map.csv（${error.message}）。请点“从 CSV 生成 / 刷新目录”选择文件。`, 'warn');
+    return false;
+  }
+}
+
+function loadCsvFile(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      loadCatalogFromText(String(reader.result || ''));
+      if (state.items.length === 0) generateBaseEntries();
+      renderAll();
+      setNotice(`已加载目录：${state.catalog.size} 个物品`, 'ok');
+    } catch (error) {
+      setNotice(`CSV 加载失败：${error.message}`, 'err');
+    }
+  };
+  reader.onerror = () => setNotice('读取 CSV 失败', 'err');
+  reader.readAsText(file, 'utf-8');
+}
+
+/* ---------- 事件 ---------- */
+function bindEvents(){
+  document.getElementById('catalogSearch').addEventListener('input', event => {
+    state.catalogQuery = event.target.value;
+    renderCatalog();
+  });
+  document.getElementById('entrySearch').addEventListener('input', event => {
+    state.entryQuery = event.target.value;
+    renderEntries();
+  });
+  document.getElementById('testInput').addEventListener('input', event => {
+    state.testQuery = event.target.value;
+    renderTest();
+  });
+  document.getElementById('copyTest').addEventListener('click', () => {
+    const query = state.testQuery.trim();
+    if (!query) { setNotice('先输入关键词再复制指令', 'warn'); return; }
+    copyFind('/wh find ' + query, document.getElementById('copyTest'));
+  });
+
+  document.getElementById('catalogList').addEventListener('click', event => {
+    const row = event.target.closest('[data-id]');
+    if (row) selectCatalogItem(row.getAttribute('data-id'));
+  });
+  document.getElementById('catalogList').addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const row = event.target.closest('[data-id]');
+    if (row) { event.preventDefault(); selectCatalogItem(row.getAttribute('data-id')); }
+  });
+
+  document.getElementById('entriesList').addEventListener('click', event => {
+    const del = event.target.closest('[data-del]');
+    if (del) { event.stopPropagation(); deleteEntry(del.getAttribute('data-del')); return; }
+    const row = event.target.closest('[data-key]');
+    if (!row) return;
+    state.selectedKey = row.getAttribute('data-key');
+    renderEntries();
+    renderEditor();
+  });
+  document.getElementById('entriesList').addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const row = event.target.closest('[data-key]');
+    if (!row) return;
+    event.preventDefault();
+    state.selectedKey = row.getAttribute('data-key');
+    renderEntries();
+    renderEditor();
+  });
+
+  document.getElementById('editorBody').addEventListener('click', event => {
+    const variantButton = event.target.closest('[data-add-variant]');
+    if (variantButton) {
+      const value = variantButton.getAttribute('data-add-variant');
+      const separator = value.indexOf('|');
+      addVariantEntry(value.slice(0, separator), value.slice(separator + 1));
+      return;
+    }
+    const allButton = event.target.closest('[data-add-all]');
+    if (allButton) {
+      const itemId = allButton.getAttribute('data-add-all');
+      const item = state.catalog.get(itemId);
+      if (!item) return;
+      let first = null;
+      for (const key of item.variants.keys()) {
+        const entry = addVariantEntry(itemId, key, {silent: true});
+        if (entry && !first) first = entry;
+      }
+      if (first) state.selectedKey = entryKey(first);
+      scheduleSave();
+      renderAll();
+    }
+  });
+
+  document.getElementById('generateBase').addEventListener('click', () => {
+    const added = generateBaseEntries();
+    renderAll();
+    setNotice(added > 0 ? `已补齐 ${added} 条基础条目` : '基础条目已齐全', 'ok');
+  });
+
+  document.getElementById('exportJson').addEventListener('click', exportJson);
+  document.getElementById('clearAll').addEventListener('click', () => {
+    if (!state.items.length) return;
+    if (!confirm(`清空全部 ${state.items.length} 条配置？此操作不可撤销。`)) return;
+    state.items = [];
+    state.selectedKey = null;
+    state.replaceAll = true;
+    state.dirtyKeys.clear();
+    state.deletedKeys.clear();
+    scheduleSave();
+    renderAll();
+    setNotice('已清空配置', 'warn');
+  });
+
+  document.getElementById('csvFile').addEventListener('change', event => {
+    const file = event.target.files && event.target.files[0];
+    if (file) loadCsvFile(file);
+    event.target.value = '';
+  });
+  document.getElementById('importFile').addEventListener('change', event => {
+    const file = event.target.files && event.target.files[0];
+    if (file) importJsonFile(file);
+    event.target.value = '';
+  });
+
+  document.addEventListener('focusout', () => {
+    setTimeout(flushPendingRemote, 0);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) setTimeout(flushPendingRemote, 0);
+  });
+}
+
+function applyDeepLink(){
+  let params;
+  try { params = new URLSearchParams(location.search); } catch { return; }
+  const key = params.get('key');
+  const itemId = normalizeId(params.get('item') || '');
+  let target = null;
+  if (key) {
+    target = state.items.find(entry => entryKey(entry) === key) || null;
+  }
+  if (!target && itemId) {
+    target = state.items.find(entry => entry.id === itemId && !entry.variant) || null;
+    if (!target && state.catalog.has(itemId)) {
+      selectCatalogItem(itemId);
+      target = selectedEntry();
+    }
+  }
+  if (!target) return;
+  state.selectedKey = entryKey(target);
+  state.entryQuery = target.id;
+  const search = document.getElementById('entrySearch');
+  if (search) search.value = target.id;
+  renderAll();
+  const row = document.querySelector('#entriesList .row.on');
+  if (row) row.scrollIntoView({block: 'nearest'});
+}
+
+async function init(){
+  bindEvents();
+  ALIAS_STORE.subscribe(onRemoteItems);
+  const draft = loadDraft();
+  if (draft) {
+    state.items = draft.items;
+    state.draftSavedAt = draft.savedAt;
+  }
+
+  const loaded = await loadCsvFromUrl();
+  if (loaded && state.items.length === 0) generateBaseEntries();
+  renderAll();
+  applyDeepLink();
+
+  if (draft) {
+    setNotice(`已恢复自动保存草稿（${formatTime(draft.savedAt)}，${draft.items.length} 条）；如不需要可点“清空配置”。`, 'ok');
+  } else if (loaded && state.items.length > 0) {
+    setNotice(`已生成 ${state.items.length} 条基础条目；给常用物品补充别名后导出。`, 'ok');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

@@ -45,12 +45,14 @@ jobs:
           node tools/validate.js
           node tools/validate-coldhot.js
           node tools/test-points-io.js
+          node tools/test-warehouse-store.js
 
       - name: Assemble site
         run: |
           mkdir -p site/data
           cp -r viewer site/viewer
           cp -r data/points site/data/points
+          cp data/item_map.csv site/data/item_map.csv
 
       - uses: actions/configure-pages@v5
         with:

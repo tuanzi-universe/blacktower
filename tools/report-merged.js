@@ -43,7 +43,7 @@ const nameCn = new Map();
 for (const r of readCsv('C:/Projects/blacktower/papers/序号-工作表1.csv')) {
   if (r['Minecraft ID']) nameCn.set(r['Minecraft ID'], r['中文译名'] || '');
 }
-const html = fs.readFileSync(path.join(ROOT, 'viewer', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'viewer', 'partition-2d.html'), 'utf8');
 const nl = String.fromCharCode(10);
 const texStart = html.indexOf('const TEX = ');
 const texLine = html.slice(texStart, html.indexOf(nl, texStart));

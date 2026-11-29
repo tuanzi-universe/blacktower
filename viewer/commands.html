@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1eee7">
+<link rel="icon" href="data:,">
+<title>仓库 bot 指令</title>
+<style>
+:root{--bg:#f1eee7;--panel:#fff;--ink:#1e242b;--muted:#6b7280;--line:#e7e1d6;--soft:#faf8f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px 24px 40px}
+.topline{display:flex;align-items:center;gap:12px}
+h1{margin:0;font-size:24px;letter-spacing:.2px;flex:1;min-width:0}
+a.navlink{display:inline-flex;align-items:center;border:1px solid #d8d3c8;background:#fff;border-radius:8px;padding:5px 11px;font-size:12.5px;color:#374151;text-decoration:none;white-space:nowrap}
+a.navlink:hover{background:var(--soft)}
+.sub{margin-top:6px;color:var(--muted);font-size:13px}
+.note{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#5f5a52;font-size:12.5px;line-height:1.8}
+.note b{color:#374151}
+.note code{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.toolbar{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:220px;height:40px;border:1px solid #d8d3c8;border-radius:10px;padding:0 12px;font:inherit;background:#fff;outline:none}
+.toolbar input:focus{border-color:#9ca3af}
+.toolbar .cnt{color:var(--muted);font-size:12px;white-space:nowrap}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.group-head{display:flex;align-items:baseline;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.group-head h2{margin:0;font-size:14.5px;font-weight:600}
+.group-head span{color:var(--muted);font-size:11.5px}
+.cmd{padding:13px 18px;border-bottom:1px solid #f1ece2}
+.cmd:last-child{border-bottom:0}
+.cmd-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cmd-head code{flex:1;min-width:0;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#0f172a;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:5px 9px;overflow-wrap:anywhere}
+.desc{margin:6px 0 0;color:#5f5a52;font-size:12.5px;line-height:1.7}
+.desc code{font-size:11.5px;color:#6b7280}
+.examples{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+.examples>span{color:#9a9488;font-size:11px}
+button.copy,button.ex{font:inherit;cursor:pointer;border-radius:8px;white-space:nowrap}
+button.copy{flex:0 0 auto;border:1px solid #d8d3c8;background:#fff;color:#374151;padding:5px 12px;font-size:12px}
+button.copy:hover{background:#f3efe7}
+button.copy.done{background:#166534;border-color:#166534;color:#fff}
+button.ex{border:1px solid #e3ddd1;background:#fff;color:#4b5563;padding:3px 9px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+button.ex:hover{background:#f3efe7}
+.empty{padding:40px;text-align:center;color:#8b857a;font-size:13px;display:none}
+footer{margin-top:20px;color:#9a9488;font-size:11.5px;text-align:center}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:#111827;color:#f9fafb;font-size:12.5px;padding:8px 14px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:600px){
+  .wrap{padding:26px 14px 30px}
+  h1{font-size:21px}
+  .cmd,.group-head{padding-left:13px;padding-right:13px}
+  .cmd-head code{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="topline">
+      <h1>仓库 bot 指令</h1>
+      <a class="navlink" href="./index.html">← 导航</a>
+    </div>
+    <p class="sub">warehouse-bot 操作员指令速查 · 点击「复制」直接得到可粘贴的指令。</p>
+  </header>
+
+  <div class="note">
+    <b>触发方式：</b>私信 bot 用 <code>/</code> 前缀（如 <code>/wh find 钻石</code>）；公屏发送用 <code>\</code> 前缀（如 <code>\wh find 钻石</code>）。<br>
+    <b>权限：</b>指令仅对配置中的操作员开放，未授权玩家的消息会被直接忽略（名单不在此列出）。<br>
+    <b>回复：</b>多为 <code>/tell</code> 私信，受聊天限速影响可能延迟；超长回复会拆成多条。<br>
+    <b>占位符：</b>带 <code>&lt;…&gt;</code> 的为占位内容，复制后替换成实际关键词/命令。
+  </div>
+
+  <div class="toolbar">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="搜索指令或说明，如：find、休眠、背包…">
+    <span class="cnt" id="cnt"></span>
+  </div>
+
+  <div id="groups">
+    <section class="group">
+      <div class="group-head"><h2>仓库查询</h2><span>wh · 别名 warehouse</span></div>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/wh find &lt;关键词&gt;</code><button class="copy" data-copy="/wh find 关键词">复制</button></div>
+        <p class="desc">按中文名、物品 ID、别名/口头禅查询仓库位置，私信回复「物品 → 区/侧/槽（分类）」。支持附魔书、药水等变体条目与轻微拼写错误。</p>
+        <div class="examples"><span>示例</span>
+          <button class="ex" data-copy="/wh find 钻石剑">/wh find 钻石剑</button>
+          <button class="ex" data-copy="/wh find 经验修补">/wh find 经验修补</button>
+          <button class="ex" data-copy="/wh find 钻">/wh find 钻</button>
+        </div>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/wh search &lt;关键词&gt;</code><button class="copy" data-copy="/wh search 关键词">复制</button></div>
+        <p class="desc"><code>find</code> 的别名，用法与结果相同。</p>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/wh locate</code><button class="copy" data-copy="/wh locate">复制</button></div>
+        <p class="desc">查询主手物品的仓库位置。需在 bot 视野内且手持要查的物品；副手与背包不查。</p>
+        <div class="examples"><span>说明</span><span>先手持物品再执行；结果同样私信回复。</span></div>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/wh where</code><button class="copy" data-copy="/wh where">复制</button></div>
+        <p class="desc"><code>locate</code> 的别名；<code>/warehouse locate</code> 等写法同理。</p>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/wh reload</code><button class="copy" data-copy="/wh reload">复制</button></div>
+        <p class="desc">重读点位与物品名/别名 JSON，校验通过后原子替换；任一失败保留旧数据并回复错误。</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <div class="group-head"><h2>分类控制</h2><span>isort · 物品分拣</span></div>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/isort status</code><button class="copy" data-copy="/isort status">复制</button></div>
+        <p class="desc">回复运行状态摘要：状态、背包空槽位、回家/领取方式、休眠时长，以及本轮失败物品、待重算、紧急回家。</p>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/isort restart</code><button class="copy" data-copy="/isort restart">复制</button></div>
+        <p class="desc">中断当前行程/等待，按当前背包立即开始新一轮分类；同时解除暂停，卡住时最常用。</p>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/isort stop</code><button class="copy" data-copy="/isort stop">复制</button></div>
+        <p class="desc">暂停分类：当前行程走完即停，不再开始新轮；用 <code>/isort restart</code> 恢复。</p>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/isort sleep</code><button class="copy" data-copy="/isort sleep">复制</button></div>
+        <p class="desc">立即休眠：中断当前行程，等到时长结束、捡到掉落物或 <code>/isort wake</code> 后唤醒。</p>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/isort wake</code><button class="copy" data-copy="/isort wake">复制</button></div>
+        <p class="desc">提前结束休眠：手动休眠开始新一轮分类，领取休眠继续领取。</p>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/isort reload</code><button class="copy" data-copy="/isort reload">复制</button></div>
+        <p class="desc">重读 <code>itemsorter-points.json</code> 并校验；语法/结构错误时保留旧点位、不打断当前轮。</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <div class="group-head"><h2>背包导出</h2><span>dump</span></div>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/dump inventory</code><button class="copy" data-copy="/dump inventory">复制</button></div>
+        <p class="desc">把 bot 本地维护的背包镜像导出为 JSON 到 <code>dump/</code>，回复文件名与槽位/物品种类数。</p>
+        <div class="examples"><span>示例</span>
+          <button class="ex" data-copy="/dump inventory json">/dump inventory json</button>
+          <button class="ex" data-copy="/dump inventory csv">/dump inventory csv</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="group">
+      <div class="group-head"><h2>通用</h2><span>taohuayuan</span></div>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/say &lt;消息&gt;</code><button class="copy" data-copy="/say 消息">复制</button></div>
+        <p class="desc">让 bot 在公屏发言；消息以 <code>/</code> 开头时会自动去掉前缀，避免被当作服务器命令。</p>
+        <div class="examples"><span>示例</span>
+          <button class="ex" data-copy="/say 大家好">/say 大家好</button>
+        </div>
+      </article>
+
+      <article class="cmd">
+        <div class="cmd-head"><code>/execute &lt;命令&gt;</code><button class="copy" data-copy="/execute 命令">复制</button></div>
+        <p class="desc">让 bot 执行服务器命令（无需自己加 <code>/</code>），执行完毕回复确认。</p>
+        <div class="examples"><span>示例</span>
+          <button class="ex" data-copy="/execute time set day">/execute time set day</button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <div class="empty" id="empty">没有匹配的指令</div>
+
+  <footer>指令名不区分大小写；<code>/wh</code> 可写作 <code>/warehouse</code>。地图搜索结果与别名页的「复制 /wh find」得到同样格式，可直接粘贴；地图货位详情的「复制点位信息」用于分享货位与坐标。</footer>
+</main>
+<div id="toast" aria-live="polite"></div>
+
+<script src="assets/clipboard.js"></script>
+<script>
+'use strict';
+
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function toast(text) {
+  toastEl.textContent = text;
+  toastEl.classList.add('on');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 1600);
+}
+
+async function copyFrom(button) {
+  const text = button.getAttribute('data-copy') || '';
+  const ok = await ClipboardUtil.copyText(text);
+  toast(ok ? '已复制：' + text : '复制失败，请手动选择文本');
+  if (!ok) return;
+  const old = button.textContent;
+  button.classList.add('done');
+  button.textContent = '已复制';
+  setTimeout(() => {
+    button.classList.remove('done');
+    button.textContent = old;
+  }, 1200);
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button[data-copy]');
+  if (button) copyFrom(button);
+});
+
+const q = document.getElementById('q');
+const cnt = document.getElementById('cnt');
+const groups = [...document.querySelectorAll('.group')];
+const commands = [...document.querySelectorAll('.cmd')];
+const empty = document.getElementById('empty');
+
+function applyFilter() {
+  const query = q.value.trim().toLowerCase();
+  let visible = 0;
+  commands.forEach(cmd => {
+    const hit = !query || cmd.innerText.toLowerCase().includes(query);
+    cmd.style.display = hit ? '' : 'none';
+    if (hit) visible++;
+  });
+  groups.forEach(group => {
+    const any = [...group.querySelectorAll('.cmd')].some(cmd => cmd.style.display !== 'none');
+    group.style.display = any ? '' : 'none';
+  });
+  empty.style.display = visible ? 'none' : 'block';
+  cnt.textContent = query ? `匹配 ${visible} 条` : `共 ${commands.length} 条`;
+}
+q.addEventListener('input', applyFilter);
+applyFilter();
+</script>
+</body>
+</html>

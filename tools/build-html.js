@@ -15,5 +15,5 @@ html = inject(html, 'SLOTS', data.slots);
 html = inject(html, 'TEX', data.tex);
 html = inject(html, 'ITEM_CN', data.itemCn);
 html = inject(html, 'AREAS', data.areas);
-fs.writeFileSync(path.join(ROOT, 'viewer', 'index.html'), html, 'utf8');
-console.log('wrote viewer/index.html', html.length, 'bytes');
+fs.writeFileSync(path.join(ROOT, 'viewer', 'partition-2d.html'), html, 'utf8');
+console.log('wrote viewer/partition-2d.html', html.length, 'bytes');

@@ -834,7 +834,7 @@ for (const [k, arr] of bySide) {
 }
 
 // ---------- 9. 纹理表 ----------
-const oldHtml = fs.readFileSync(path.join(ROOT, 'viewer', 'index.html'), 'utf8');
+const oldHtml = fs.readFileSync(path.join(ROOT, 'viewer', 'partition-2d.html'), 'utf8');
 const texLine = oldHtml.split(/\r?\n/).find(l => l.startsWith('const TEX = '));
 const TEX = texLine ? JSON.parse(texLine.slice('const TEX = '.length).replace(/;\s*$/, '')) : {};
 TEX.potion = { item: 'assets/tex/potion__item.png' };
