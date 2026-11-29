@@ -88,7 +88,7 @@ python -m http.server 8000
 
 ## Bot 指令速查
 
-`viewer/commands.html` 汇总 warehouse-bot 的操作员指令（`/wh find`、`/wh locate`、`/isort …`、`/dump inventory`、`/say`、`/execute`），按分组展示并附示例，点击「复制」即可得到可粘贴指令；顶部可搜索过滤。页面只说明“仅操作员可用”，不列出操作员名单。
+`viewer/commands.html` 汇总 warehouse-bot 的操作员指令（`/wh find`、`/wh locate`、`/isort …`、`/dump inventory`、`/say`、`/execute`），按分组展示并附示例，点击「复制」即可得到可粘贴指令；顶部可搜索过滤。页面只说明“仅操作员可用”，不列出操作员名单。默认带私信前缀，展示/复制 `/tell <bot账号> <指令>`（账号默认 `unequaled7149`，可在页面修改）；取消勾选「带私信前缀」则只保留指令本身。`reload` 类与 `/dump` 指令标注「慎重执行」警示，提示会中断当前任务或写入文件。
 
 复制优先使用 `navigator.clipboard`（HTTPS / localhost 安全上下文），不可用时自动回退到隐藏 textarea + `execCommand`，因此 HTTP 局域网访问也能用。地图页与别名页的「复制 /wh find」共用同一个 `viewer/assets/clipboard.js`。
 

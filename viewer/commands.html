@@ -19,10 +19,16 @@ a.navlink:hover{background:var(--soft)}
 .note{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#5f5a52;font-size:12.5px;line-height:1.8}
 .note b{color:#374151}
 .note code{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px}
-.toolbar{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.toolbar{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .toolbar input{flex:1;min-width:220px;height:40px;border:1px solid #d8d3c8;border-radius:10px;padding:0 12px;font:inherit;background:#fff;outline:none}
 .toolbar input:focus{border-color:#9ca3af}
 .toolbar .cnt{color:var(--muted);font-size:12px;white-space:nowrap}
+.settings{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.settings .field{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4b5563}
+.settings input[type=text]{height:32px;border:1px solid #d8d3c8;border-radius:8px;padding:0 10px;font:inherit;font-size:13px;background:#fff;outline:none;width:190px}
+.settings input[type=text]:focus{border-color:#9ca3af}
+.settings .chk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#4b5563;cursor:pointer;user-select:none}
+.settings .chk input{margin:0}
 .group{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .group-head{display:flex;align-items:baseline;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
 .group-head h2{margin:0;font-size:14.5px;font-weight:600}
@@ -36,10 +42,11 @@ a.navlink:hover{background:var(--soft)}
 .examples{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
 .examples>span{color:#9a9488;font-size:11px}
 button.copy,button.ex{font:inherit;cursor:pointer;border-radius:8px;white-space:nowrap}
+.warn-tag{flex:0 0 auto;border:1px solid #fde68a;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 8px;font-size:10.5px;line-height:1.7;white-space:nowrap}
 button.copy{flex:0 0 auto;border:1px solid #d8d3c8;background:#fff;color:#374151;padding:5px 12px;font-size:12px}
 button.copy:hover{background:#f3efe7}
 button.copy.done{background:#166534;border-color:#166534;color:#fff}
-button.ex{border:1px solid #e3ddd1;background:#fff;color:#4b5563;padding:3px 9px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+button.ex{border:1px solid #e3ddd1;background:#fff;color:#4b5563;padding:3px 9px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
 button.ex:hover{background:#f3efe7}
 .empty{padding:40px;text-align:center;color:#8b857a;font-size:13px;display:none}
 footer{margin-top:20px;color:#9a9488;font-size:11.5px;text-align:center}
@@ -64,10 +71,18 @@ footer{margin-top:20px;color:#9a9488;font-size:11.5px;text-align:center}
   </header>
 
   <div class="note">
-    <b>触发方式：</b>私信 bot 用 <code>/</code> 前缀（如 <code>/wh find 钻石</code>）；公屏发送用 <code>\</code> 前缀（如 <code>\wh find 钻石</code>）。<br>
+    <b>发送方式：</b>默认勾选「带私信前缀」，页面展示并复制 <code>/tell &lt;bot账号&gt; &lt;指令&gt;</code>，可直接粘贴到聊天栏；取消勾选则只保留指令本身（已与 bot 私信时用 <code>/</code> 前缀，公屏发送用 <code>\</code> 前缀）。<br>
     <b>权限：</b>指令仅对配置中的操作员开放，未授权玩家的消息会被直接忽略（名单不在此列出）。<br>
     <b>回复：</b>多为 <code>/tell</code> 私信，受聊天限速影响可能延迟；超长回复会拆成多条。<br>
-    <b>占位符：</b>带 <code>&lt;…&gt;</code> 的为占位内容，复制后替换成实际关键词/命令。
+    <b>占位符：</b>带 <code>&lt;…&gt;</code> 的为占位内容，复制后替换成实际关键词/命令。<br>
+    <b>注意：</b>标有 <span class="warn-tag">慎重执行</span> 的指令会中断当前任务或写入文件（reload / dump），执行前请确认时机。
+  </div>
+
+  <div class="settings">
+    <label class="field">当前在线 bot 账号
+      <input id="botId" type="text" value="unequaled7149" autocomplete="off" spellcheck="false" placeholder="bot 账号名">
+    </label>
+    <label class="chk"><input id="tellPrefix" type="checkbox" checked> 带私信前缀（/tell …）</label>
   </div>
 
   <div class="toolbar">
@@ -106,8 +121,8 @@ footer{margin-top:20px;color:#9a9488;font-size:11.5px;text-align:center}
       </article>
 
       <article class="cmd">
-        <div class="cmd-head"><code>/wh reload</code><button class="copy" data-copy="/wh reload">复制</button></div>
-        <p class="desc">重读点位与物品名/别名 JSON，校验通过后原子替换；任一失败保留旧数据并回复错误。</p>
+        <div class="cmd-head"><code>/wh reload</code><span class="warn-tag">慎重执行</span><button class="copy" data-copy="/wh reload">复制</button></div>
+        <p class="desc">重读点位与物品名/别名 JSON，校验通过后原子替换；任一失败保留旧数据并回复错误。执行前确认文件已保存完整。</p>
       </article>
     </section>
 
@@ -140,8 +155,8 @@ footer{margin-top:20px;color:#9a9488;font-size:11.5px;text-align:center}
       </article>
 
       <article class="cmd">
-        <div class="cmd-head"><code>/isort reload</code><button class="copy" data-copy="/isort reload">复制</button></div>
-        <p class="desc">重读 <code>itemsorter-points.json</code> 并校验；语法/结构错误时保留旧点位、不打断当前轮。</p>
+        <div class="cmd-head"><code>/isort reload</code><span class="warn-tag">慎重执行</span><button class="copy" data-copy="/isort reload">复制</button></div>
+        <p class="desc">重读 <code>itemsorter-points.json</code> 并校验；正在分拣/领取时会中止当前轮并重启分类，语法/结构错误时保留旧点位、不打断当前轮。执行前确认 bot 不在关键行程中。</p>
       </article>
     </section>
 
@@ -149,8 +164,8 @@ footer{margin-top:20px;color:#9a9488;font-size:11.5px;text-align:center}
       <div class="group-head"><h2>背包导出</h2><span>dump</span></div>
 
       <article class="cmd">
-        <div class="cmd-head"><code>/dump inventory</code><button class="copy" data-copy="/dump inventory">复制</button></div>
-        <p class="desc">把 bot 本地维护的背包镜像导出为 JSON 到 <code>dump/</code>，回复文件名与槽位/物品种类数。</p>
+        <div class="cmd-head"><code>/dump inventory</code><span class="warn-tag">慎重执行</span><button class="copy" data-copy="/dump inventory">复制</button></div>
+        <p class="desc">把 bot 本地维护的背包镜像导出为 JSON 到 <code>dump/</code>，回复文件名与槽位/物品种类数；会写入服务器文件，慎重执行。</p>
         <div class="examples"><span>示例</span>
           <button class="ex" data-copy="/dump inventory json">/dump inventory json</button>
           <button class="ex" data-copy="/dump inventory csv">/dump inventory csv</button>
@@ -198,12 +213,35 @@ function toast(text) {
   toastTimer = setTimeout(() => toastEl.classList.remove('on'), 1600);
 }
 
+const botInput = document.getElementById('botId');
+const tellCheckbox = document.getElementById('tellPrefix');
+
+function formatCommand(raw) {
+  const value = String(raw || '');
+  const bot = botInput.value.trim();
+  return tellCheckbox.checked && bot ? `/tell ${bot} ${value}` : value;
+}
+
+const codeEls = [...document.querySelectorAll('.cmd-head code')];
+const exButtons = [...document.querySelectorAll('button.ex')];
+codeEls.forEach(el => { el.dataset.raw = el.textContent.trim(); });
+exButtons.forEach(el => { el.dataset.raw = el.textContent.trim(); });
+
+function applyFormat() {
+  codeEls.forEach(el => { el.textContent = formatCommand(el.dataset.raw); });
+  exButtons.forEach(el => { el.textContent = formatCommand(el.dataset.raw); });
+}
+botInput.addEventListener('input', applyFormat);
+tellCheckbox.addEventListener('change', applyFormat);
+applyFormat();
+
 async function copyFrom(button) {
-  const text = button.getAttribute('data-copy') || '';
+  const raw = button.getAttribute('data-copy') || '';
+  const text = formatCommand(raw);
   const ok = await ClipboardUtil.copyText(text);
   toast(ok ? '已复制：' + text : '复制失败，请手动选择文本');
   if (!ok) return;
-  const old = button.textContent;
+  const old = button.classList.contains('ex') ? formatCommand(raw) : '复制';
   button.classList.add('done');
   button.textContent = '已复制';
   setTimeout(() => {
