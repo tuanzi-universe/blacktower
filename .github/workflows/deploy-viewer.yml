@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -56,10 +56,8 @@ jobs:
         with:
           enablement: true
 
-      # 显式打包并上传 v4 产物：upload-pages-artifact@v3 的内部上传与
-      # deploy-pages@v4 的产物检索存在兼容问题（偶发 No artifacts named
-      # "github-pages" were found），按 actions/deploy-pages 官方文档改用
-      # upload-artifact@v4 上传名为 github-pages 的 artifact.tar。
+      # 站点内容打成 artifact.tar，用 upload-artifact 上传为 github-pages
+      # （deploy-pages 只认这个 artifact 名称）。
       - name: Package site
         run: tar --dereference --hard-dereference --directory site -cvf "$RUNNER_TEMP/artifact.tar" .
 
@@ -71,5 +69,16 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+      # artifact 元数据在上传后可能延迟数秒才可查；deploy-pages 只查一次，
+      # 查不到时报 "No artifacts named github-pages"。失败后等待重试一次。
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait for Pages artifact indexing
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
