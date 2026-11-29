@@ -117,7 +117,7 @@ python -m http.server 8000
 
 ## 发布
 
-`.github/workflows/deploy-viewer.yml`：push 到 main/master（或手动触发）时，先跑校验与测试脚本，通过后把 `viewer/` + `data/points/` 发布到 GitHub Pages。首次使用需在仓库 Settings → Pages 将 Source 设为 **GitHub Actions**。发布后访问 `https://<user>.github.io/<repo>/viewer/`。
+`.github/workflows/deploy-viewer.yml`：push 到 main/master（或手动触发）时，先跑校验与测试脚本，通过后把 `viewer/` 的内容**直接发布到站点根目录**（不再保留 `/viewer/` 前缀），并把 `data/points/` 与 `data/item_map.csv` 放到站点 `data/` 下；组装时会把页面里的 `../data/` 引用改写为 `data/`。首次使用需在仓库 Settings → Pages 将 Source 设为 **GitHub Actions**。发布后访问 `https://<user>.github.io/<repo>/`；本地开发仍按 `viewer/` 目录访问。
 
 点位版本（地图页只加载 v3 与浏览器内的导入视图；v1/v2 仅供报告与校验脚本读取）：
 

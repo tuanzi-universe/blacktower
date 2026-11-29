@@ -1,15 +1,15 @@
-# 发布 viewer/ 到 GitHub Pages
+# 发布 viewer/ 到 GitHub Pages（站点根目录）
 #
 # 触发：push 到 main / master，或在 Actions 页手动运行。
 # 前置：仓库 Settings → Pages → Build and deployment → Source 选 "GitHub Actions"
 #       （下方的 configure-pages enablement 步骤通常会自动完成）。
-# 访问：https://<user>.github.io/<repo>/viewer/
+# 访问：https://<user>.github.io/<repo>/
 #
 # 说明：不跑 build.js——它依赖本地 bot 配置（C:/Projects/.../warehouse-bot），
 # CI 只校验并发布仓库内已提交的产物。
-# 组装时保留 viewer/ 与 data/points/ 的相对关系：页面内
-# fetch('../data/points/…') 在项目 Pages 的 /<repo>/ 子路径下才能正确解析，
-# 单独把 viewer/ 当站点根会因 ../ 逃出子路径而 404。
+# 部署时把 viewer/ 的内容直接展开到站点根目录（不再有 /viewer/ 前缀），
+# data/points 与 data/item_map.csv 放到站点 data/ 下；页面源码原本按本地
+# /viewer/ 结构使用 ../data/，组装时统一改写为 data/ 并校验无残留。
 
 name: deploy-viewer
 
@@ -50,9 +50,15 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p site/data
-          cp -r viewer site/viewer
+          cp -r viewer/. site/
           cp -r data/points site/data/points
           cp data/item_map.csv site/data/item_map.csv
+          # 本地源码按 /viewer/ 结构使用 ../data/；站点根目录改为 data/
+          find site -name '*.html' -exec sed -i 's#\.\./data/#data/#g' {} +
+          if grep -rq --include='*.html' '\.\./data/' site; then
+            echo "发现未改写的 ../data/ 引用，部署中止" >&2
+            exit 1
+          fi
 
       - uses: actions/configure-pages@v5
         with:
