@@ -1,13 +1,15 @@
-# 仓库分区
+# 黑塔Blacktower · 仓库分区
 
 黑塔仓库的物品分类分区方案：8 区冷热布局（624 存储单元 / 1823 条规则），由 `tools/build.js` 从规则定义生成点位 JSON 与审计 CSV，并附带 2D 平面图查看器。
+
+导航页分两章：**01 仓库分区**（库区图、别名、指令、报告）与 **02 腾讯文档**（[黑塔旗下领地](https://docs.qq.com/smartsheet/DQ0d1VkdHcWdvakhK)，需要授权）。
 
 ## 目录结构
 
 ```
 warehouse-partition/
 ├── viewer/                    # 交付物：浏览器打开
-│   ├── index.html             # 导航页：链接以下各页面
+│   ├── index.html             # 导航页：01 仓库分区（各页面入口）、02 腾讯文档（黑塔旗下领地，需要授权）
 │   ├── partition-2d.html      # 库区图：2D 平面图（v3 + 导入视图、搜索、名称/别名就地编辑、导入导出、黑名单）
 │   ├── aliases.html           # 物品名/别名配置编辑器（生成 warehouse-items.json，与地图页同步）
 │   ├── commands.html          # Bot 指令速查（/wh、/isort、/dump 等，点击复制）
