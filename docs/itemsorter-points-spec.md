@@ -29,6 +29,7 @@
   "home"?: Point,                  // homeMode=walk 时必填
   "trash"?: Direction,             // 可选；blacklist 非空时必填；仅 yaw/pitch
   "base": Point,                   // 必填；基地（行程终点 + 原地投掷站位）
+  "unpack"?: Point,                // 可选；配置后启用潜影盒内容分拣（混装/无规则内容投这里）
   "minecart"?: Direction,          // source 为矿车时必填；仅 yaw/pitch
   "button"?: BlockPoint,           // acquireMode=button 时必填
   "ready"?: ReadyPoint,            // readyAction.enabled=true 时必填
@@ -36,13 +37,13 @@
 }
 ```
 
-`items`、`blacklist`、`home`、`trash`、`minecart`、`button`、`ready`、`readyButton` 可省略；`base` 永远必填。省略 `items` / `blacklist` 等价于空数组。
+`items`、`blacklist`、`home`、`trash`、`unpack`、`minecart`、`button`、`ready`、`readyButton` 可省略；`base` 永远必填。省略 `items` / `blacklist` 等价于空数组。
 
 ## 3. 基础数据类型
 
 ### 3.1 `Point`：站位点位
 
-用于 `items[].point`、`home`、`base`。
+用于 `items[].point`、`home`、`base`、`unpack`。
 
 | 字段    | 类型   | 必填 | 规则                                                   |
 | ------- | ------ | ---- | ------------------------------------------------------ |
@@ -200,7 +201,7 @@ JSON Schema 无法表达“取决于 YAML 配置”的必填关系，生成器�
 
 补充建议：
 
-- 无法确定目标配置时，**尽量输出所有点位**；多输出的 `home` / `trash` / `minecart` / `button` / `ready` / `readyButton` 在不相关模式下会被忽略，不会导致加载失败（`button` 的距离校验也只在 `button` 模式执行）。
+- 无法确定目标配置时，**尽量输出所有点位**；多输出的 `home` / `trash` / `unpack` / `minecart` / `button` / `ready` / `readyButton` 在不相关模式下会被忽略，不会导致加载失败（`button` 的距离校验也只在 `button` 模式执行）。
 - `ready` 与 `readyButton` 建议保持直线距离 ≤ 4.5 格。超出不会导致加载失败，但运行时不会点击按钮，只记录警告。
 - `base` 首次分拣前会校验 bot 与它的水平距离不超过 `maxCollectorDistance`（默认 200），并做一次不移动的可达性探测。生成器若知道出生点/基地，建议提前校验距离。
 - `source` 为矿车时，命中对应矿车物品（chest_minecart / hopper_minecart）的 `items` 规则被忽略（改为投 `minecart` 朝向）：生成器不应为矿车物品输出规则，其余物品规则照常生成。
@@ -261,10 +262,11 @@ JSON Schema 无法表达“取决于 YAML 配置”的必填关系，生成器�
 - **未映射物品**：没有任何规则命中的物品会按物品 ID 分组，在离开 `base` 出发前原地朝 `trash` 朝向投掷（不进入行程停靠点）；未配置 `trash` 时只记录警告并留在背包。生成器若不能保证覆盖所有可能物品，建议始终输出 `trash`。
 - **`base`**：基地，必填。行程终点、领取按钮附近站位、所有原地投掷（trash/minecart 朝向）的站位。首次分拣前会做距离与可达性校验。
 - **`trash` / `minecart`**：投掷方向（仅 `yaw`/`pitch`），不产生行走；机器人只在 `base` 站位原地转向投掷。`trash` 用于未映射与黑名单物品；`minecart` 用于 `source` 为矿车时领取到的对应矿车物品（矿车来源）。
+- **`unpack`**：可选，站位点。配置后启用潜影盒内容分拣：对每个非空盒逐格读取 `container` 组件的物品，按 `items` 规则解析每个内容物的投掷点（附魔书按附魔类型集合忽略等级，药水按实际规则落点）；全部同点投该点，任一物品无规则或点位不同则投 `unpack`。空盒仍走黑名单/盒子自身规则的默认逻辑。依赖服务器下发 `container` 组件（原版 1.20.5+）；未配置 `unpack` 时特例不启用。
 - **矿车来源**（`source` 为矿车）：领取到的是对应类型的矿车物品，该类物品**不参与 `items` 规则**（命中它们的规则被忽略），且在**每轮出发前与每次基地停留领取后**就在 base 原地朝 `minecart` 朝向投出，不进入行程停靠点。`acquireMode: button` 时每次按键前也先清仓（黑名单/未映射 → `trash` 朝向，矿车物品 → `minecart` 朝向）；领取与 water 共用同一循环与终止条件（空槽位达标结束，无拾取休眠重试）。其余物品照常按规则分拣。
 - **`home`**：仅在 `homeMode: walk` 时作为登录后的起点被寻路访问；`teleport` 模式使用 `homeName`，不读取该点位。
 - **`button`**：`acquireMode: button` 时使用，必须是真实可交互方块；与 `base` 的水平距离 ≤ 3、垂直距离 ≤ 2，否则插件初始化失败。
-- **`blacklist`**：任意一条 `Match` 命中（OR）即算黑名单物品。每轮出发前、每次点击 `button` 前、按 `readyButton` 前与 base 停靠点兜底，都会在 `base` 原地朝 `trash` 朝向投掷所有命中堆叠（连同未映射物品，不再行走）；即使命中物品同时命中某条 `items` 规则也会被投出。`blacklist` 非空必须同时输出 `trash`；没有任何按钮流程（`acquireMode` 非 `button` 且 `readyAction` 关闭）时按键前的清仓不会发生，出发前与停靠点清仓照常生效。
+- **`blacklist`**：任意一条 `Match` 命中（OR）即算黑名单物品。每轮出发前、每次点击 `button` 前、按 `readyButton` 前与 base 停靠点兜底，都会在 `base` 原地朝 `trash` 朝向投掷所有命中堆叠（连同未映射物品，不再行走）；即使命中物品同时命中某条 `items` 规则也会被投出。`blacklist` 非空必须同时输出 `trash`；没有任何按钮流程（`acquireMode` 非 `button` 且 `readyAction` 关闭）时按键前的清仓不会发生，出发前与停靠点清仓照常生效。配置 `unpack` 后，非空潜影盒按内容分拣，不参与黑名单清仓；空盒仍按黑名单处理。
 - **`ready` / `readyButton`**：`readyAction.enabled` 时使用。每轮从 `base` 出发前先原地清理垃圾（黑名单与未映射物品），再走到 `ready`、转向，点击 `readyButton`；点击成功后等待 `readyAction.delayTicks` 再开始分拣。
 - **可站立性**：`Point` 的 `x` / `z` 必须是 bot 能到达并站立的位置。生成器若从建筑方块坐标推导，需要转换为脚部站位，不能直接使用方块中心或方块内部坐标。
 

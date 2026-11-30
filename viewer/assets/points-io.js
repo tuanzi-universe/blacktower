@@ -9,20 +9,20 @@
   'use strict';
 
   const AREAS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-  const ROOT_KEYS = ['items', 'blacklist', 'home', 'trash', 'base', 'collector', 'minecart', 'button', 'ready', 'readyButton'];
+  const ROOT_KEYS = ['items', 'blacklist', 'home', 'trash', 'base', 'collector', 'unpack', 'minecart', 'button', 'ready', 'readyButton'];
   const RULE_KEYS = ['weight', 'match', 'point'];
   const MATCH_KEYS = ['name', 'nameRegex', 'enchantments', 'customName', 'customNameRegex', 'lore', 'loreRegex', 'potionId', 'effects'];
   const POINT_KEYS = ['x', 'y', 'z', 'yaw', 'pitch', 'label', 'area', 'side'];
   const READY_KEYS = ['x', 'y', 'z', 'yaw', 'pitch', 'label'];
   const BLOCK_KEYS = ['x', 'y', 'z', 'label'];
   const DIRECTION_KEYS = ['yaw', 'pitch', 'label'];
-  const SPECIAL_ORDER = ['home', 'trash', 'base', 'minecart', 'button', 'ready', 'readyButton'];
+  const SPECIAL_ORDER = ['home', 'trash', 'base', 'unpack', 'minecart', 'button', 'ready', 'readyButton'];
   const SPECIAL_NAMES = {
-    home: '家', trash: '垃圾投掷方向', base: '基地', minecart: '矿车投掷方向',
+    home: '家', trash: '垃圾投掷方向', base: '基地', unpack: '拆包点', minecart: '矿车投掷方向',
     button: '领取按钮', ready: '准备点', readyButton: '准备按钮',
   };
   const SPECIAL_KIND = {
-    home: 'point', trash: 'direction', base: 'point', minecart: 'direction',
+    home: 'point', trash: 'direction', base: 'point', unpack: 'point', minecart: 'direction',
     button: 'block', ready: 'ready', readyButton: 'block',
   };
   const PART_HEADER = ['区', '顺序', '侧', '格位', '单元名', '类型', '代表物', '合并物品', '规则数', '规则(JSON)', '自定义点位(JSON)', '备注'];

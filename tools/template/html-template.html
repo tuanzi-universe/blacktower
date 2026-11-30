@@ -1898,7 +1898,7 @@ function drawStation() {
     const rad = (Number(u.p.yaw) || 0) * Math.PI / 180;
     add('line', {x1:x, y1:y, x2:x + Math.sin(rad) * 3.2, y2:y - Math.cos(rad) * 3.2, stroke:'#111', 'stroke-opacity':.45, 'stroke-width':.7}, g);
   }
-  const names = {base:'基地', ready:'准备点'};
+  const names = {base:'基地', unpack:'拆包点', ready:'准备点'};
   for (const [k, cn] of Object.entries(names)) {
     const p = specialPoints[k];
     if (!p || typeof p.x !== 'number') continue;
@@ -2078,6 +2078,7 @@ function renderOverview() {
     <div class="special">
       ${specialPoints.home ? `<div><b>家</b> ${fmtP(specialPoints.home)}</div>` : ''}
       <div><b>基地</b> ${fmtP(specialPoints.base)}</div>
+      <div><b>拆包点</b> ${fmtP(specialPoints.unpack)}</div>
       <div><b>垃圾投掷方向</b> ${fmtD(specialPoints.trash)}</div>
       <div><b>矿车投掷方向</b> ${fmtD(specialPoints.minecart)}</div>
       <div><b>准备点</b> ${fmtP(specialPoints.ready)}</div>
@@ -2088,7 +2089,7 @@ function renderOverview() {
     <div class="special bl-overview">
       ${bl.length ? bl.map(m => `<div>${blacklistEntryHTML(m)}</div>`).join('') : '<div class="bl-empty">（空）</div>'}
       <button class="bl-inline-edit" id="editBlacklistInline">编辑黑名单</button>
-      <div class="bl-note">点按钮前手持命中项会先丢到垃圾点；非手持仍正常分拣。</div>
+      <div class="bl-note">点按钮前手持命中项会先丢到垃圾点；非手持仍正常分拣${specialPoints.unpack ? '；非空潜影盒按内容分拣到拆包点，不进垃圾' : ''}。</div>
     </div>
     <div class="note">右下角白色角标 = 合并编组单元（多物品共用一个点位）；点击货位可在侧栏编辑该格物品的名称/别名，修改会与别名页实时同步；黑名单修改会标记版本，导出 JSON 保存。导入视图后顶部出现「v3 / 导入」切换。</div>`;
   side.querySelectorAll('.lrow').forEach(el => el.addEventListener('click', () => selectArea(el.dataset.area)));
@@ -2251,8 +2252,8 @@ function applyPointsData(data, opts = {}) {
   const keepView = opts.keepView !== false && loadedVer !== null;
   closeBlacklistEditor();
   specialPoints = {
-    home:data.home, base:data.base || data.collector, trash:data.trash, minecart:data.minecart,
-    button:data.button, ready:data.ready, readyButton:data.readyButton,
+    home:data.home, base:data.base || data.collector, unpack:data.unpack, trash:data.trash,
+    minecart:data.minecart, button:data.button, ready:data.ready, readyButton:data.readyButton,
   };
   buildUnits(data.items);
   searchBtn.disabled = false;

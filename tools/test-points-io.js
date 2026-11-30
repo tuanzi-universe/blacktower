@@ -52,7 +52,7 @@ function unitMatchSets(data) {
 function normalizeSpecial(data) {
   const n = IO.normalize(data);
   const out = {};
-  for (const k of ['home', 'trash', 'base', 'minecart', 'button', 'ready', 'readyButton']) {
+  for (const k of ['home', 'trash', 'base', 'unpack', 'minecart', 'button', 'ready', 'readyButton']) {
     if (n[k]) out[k] = n[k];
   }
   return out;

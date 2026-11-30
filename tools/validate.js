@@ -113,7 +113,7 @@ if (blacklist !== undefined) {
 }
 
 // 特殊点位（bot 新格式：base 站位；trash/minecart 仅 yaw/pitch）
-const ROOT_KEYS = ['items', 'blacklist', 'home', 'trash', 'base', 'minecart', 'button', 'ready', 'readyButton'];
+const ROOT_KEYS = ['items', 'blacklist', 'home', 'trash', 'base', 'unpack', 'minecart', 'button', 'ready', 'readyButton'];
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const hasNums = (o, fields) => fields.every(f => typeof o[f] === 'number' && Number.isFinite(o[f]));
 for (const k of Object.keys(j)) if (!ROOT_KEYS.includes(k)) problems.push(`未知根字段: ${k}`);
@@ -133,6 +133,7 @@ function checkSpecial(key, required, fields, optional) {
 }
 checkSpecial('base', true, ['x', 'y', 'z', 'yaw', 'pitch'], ['label', 'area', 'side']);
 checkSpecial('home', false, ['x', 'y', 'z', 'yaw', 'pitch'], ['label', 'area', 'side']);
+checkSpecial('unpack', false, ['x', 'y', 'z', 'yaw', 'pitch'], ['label', 'area', 'side']);
 checkSpecial('trash', false, ['yaw', 'pitch'], ['label']);
 checkSpecial('minecart', false, ['yaw', 'pitch'], ['label']);
 checkSpecial('button', false, ['x', 'y', 'z'], ['label']);

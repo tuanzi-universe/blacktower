@@ -930,6 +930,7 @@ const special = {
   readyButton: blockPoint('readyButton'),
 };
 if (botPoints.home) special.home = walkPoint('home');
+if (botPoints.unpack) special.unpack = walkPoint('unpack');
 const DEFAULT_BLACKLIST = [
   { name: 'minecraft:wooden_hoe' },
   { name: 'minecraft:shulker_box' },
@@ -966,6 +967,7 @@ const pointsFile = {
   ...(special.home ? { home: special.home } : {}),
   trash: special.trash,
   base: special.base,
+  ...(special.unpack ? { unpack: special.unpack } : {}),
   minecart: special.minecart,
   button: special.button,
   ready: special.ready,
