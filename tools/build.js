@@ -933,23 +933,6 @@ if (botPoints.home) special.home = walkPoint('home');
 if (botPoints.unpack) special.unpack = walkPoint('unpack');
 const DEFAULT_BLACKLIST = [
   { name: 'minecraft:wooden_hoe' },
-  { name: 'minecraft:shulker_box' },
-  { name: 'minecraft:white_shulker_box' },
-  { name: 'minecraft:orange_shulker_box' },
-  { name: 'minecraft:light_gray_shulker_box' },
-  { name: 'minecraft:black_shulker_box' },
-  { name: 'minecraft:red_shulker_box' },
-  { name: 'minecraft:yellow_shulker_box' },
-  { name: 'minecraft:gray_shulker_box' },
-  { name: 'minecraft:brown_shulker_box' },
-  { name: 'minecraft:lime_shulker_box' },
-  { name: 'minecraft:light_blue_shulker_box' },
-  { name: 'minecraft:pink_shulker_box' },
-  { name: 'minecraft:blue_shulker_box' },
-  { name: 'minecraft:green_shulker_box' },
-  { name: 'minecraft:magenta_shulker_box' },
-  { name: 'minecraft:cyan_shulker_box' },
-  { name: 'minecraft:purple_shulker_box' },
 ];
 const blacklist = Array.isArray(botPoints.blacklist) ? botPoints.blacklist : DEFAULT_BLACKLIST;
 if (!Array.isArray(blacklist)) throw new Error('blacklist 必须是数组');

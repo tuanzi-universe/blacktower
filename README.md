@@ -66,7 +66,7 @@ python -m http.server 8000
 
 点击任意货位，可在右侧栏「名称 / 别名」区查看该格物品（含附魔/药水变体），就地编辑中文名、别名与变体条目，或跳到别名页维护更细的匹配规则。修改写入浏览器共享存储（`warehouse-bot.warehouse-items.v1`），与别名页及其它标签页实时同步。货位详情带「复制点位信息」（货位、坐标，合并单元附物品清单，方便发给其他人定位），搜索结果带「复制 /wh find」；复制优先走 Clipboard API（HTTPS），HTTP/局域网自动回退。
 
-「数据」弹窗可导出/导入 Excel/JSON、编辑当前视图的黑名单、导出 `warehouse-items.json`；未提供 blacklist 时默认木锄与全部潜影盒。
+「数据」弹窗可导出/导入 Excel/JSON、编辑当前视图的黑名单、导出 `warehouse-items.json`；未提供 blacklist 时默认仅木锄。
 
 点位文件使用 bot 新版格式（见 `docs/itemsorter-points-spec.md`）：`base` 为必填站位点，`trash` / `minecart` 只含 `yaw` / `pitch` 投掷方向。导入 v1/v2 等旧 `collector` 格式时会自动迁移为 `base`；导出始终输出新格式。Excel「汇总」sheet 中 `trash` / `minecart` 行只填 yaw/pitch，x/y/z 留空。
 
